@@ -38,6 +38,7 @@ from datetime import date, datetime, timedelta
 from zoneinfo import ZoneInfo
 
 from fastapi import FastAPI, HTTPException, Query
+from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 
 from sources import durham, festivals, libcal, listings, seatgeek, ticketmaster
@@ -50,6 +51,16 @@ TZ = ZoneInfo("America/Toronto")
 REFRESH_INTERVAL_SECONDS = 6 * 60 * 60  # 6 hours
 
 app = FastAPI(title="Durham Community Events", version="1.0.0")
+
+# Public read-only data (community events, groups, directory): allow any
+# website to read it, so the Durham Pulse website and other web front-ends
+# can fetch the API straight from the browser. GET only.
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["*"],
+    allow_methods=["GET"],
+    allow_headers=["*"],
+)
 
 # In-memory cache: the last good merged list + per-source status.
 _cache: dict = {
