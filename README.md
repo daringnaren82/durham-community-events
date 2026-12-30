@@ -149,6 +149,27 @@ held 307 events (152 + 164 − 9 duplicates).
 |---|---|---|
 | `TICKETMASTER_API_KEY` | _(unset)_ | Enables the Ticketmaster source |
 | `SEATGEEK_CLIENT_ID` | _(unset)_ | Enables the SeatGeek source |
+
+## Listings (groups, directory, seed events)
+
+The app's content lists live here as JSON, mirrored from the Android
+app's `SeedData` in `Models.kt`, so listing changes no longer need a
+Play Store release:
+
+| File | Endpoint | Count |
+|---|---|---|
+| `data/seed-events.json` | `GET /api/seed-events` | 32 verified seed events |
+| `data/groups.json` | `GET /api/groups` | 31 verified joinable groups |
+| `data/directory.json` | `GET /api/directory` | 49 verified directory listings |
+
+Festivals work the same way (`data/festivals.json`, `GET /api/festivals`).
+
+To update a listing: edit the JSON file on GitHub (web UI, no code),
+push, and Render redeploys in ~2 minutes. Apps fetch the fresh lists
+on their next visit. To re-mirror `Models.kt` after it changes, run
+`python3 tools/convert_seed_data.py /path/to/Models.kt` from the repo
+root and commit the regenerated files. Field names in the JSON match
+the Kotlin data-class fields exactly.
 | `LIBCAL_CIDS` | `7833,7835,7837` | Whitby LibCal calendar ids to poll |
 
 ## What the Android app needs next
