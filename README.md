@@ -158,7 +158,7 @@ Play Store release:
 
 | File | Endpoint | Count |
 |---|---|---|
-| `data/seed-events.json` | `GET /api/seed-events` | 32 verified seed events |
+| `data/seed-events.json` | `GET /api/seed-events` | 52 verified seed events |
 | `data/groups.json` | `GET /api/groups` | 48 verified joinable groups |
 | `data/directory.json` | `GET /api/directory` | 49 verified directory listings |
 
