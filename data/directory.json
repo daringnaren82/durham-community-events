@@ -1,0 +1,496 @@
+{
+  "note": "Directory listings mirrored from the Android app's SeedData.directory (Models.kt). Ratings are 0.0 (none invented).",
+  "count": 49,
+  "directory": [
+    {
+      "id": "d1",
+      "name": "Chingari Indian Restaurant",
+      "category": "Restaurant · Takeout",
+      "city": "Whitby",
+      "address": "30 Broadleaf Ave",
+      "url": "https://chingari.ca/",
+      "rating": 0.0,
+      "v2": false
+    },
+    {
+      "id": "d2",
+      "name": "Biryaniwalla Whitby",
+      "category": "Restaurant · Takeout",
+      "city": "Whitby",
+      "address": "701 Dundas St W Unit 1",
+      "url": "https://thebiryaniwalla.com/",
+      "rating": 0.0,
+      "v2": false
+    },
+    {
+      "id": "d3",
+      "name": "Milanu's Tandoori Grill",
+      "category": "Restaurant · Takeout",
+      "city": "Pickering",
+      "address": "705 Kingston Rd #2",
+      "url": "http://www.milanustandoorigrill.ca/",
+      "rating": 0.0,
+      "v2": false
+    },
+    {
+      "id": "d4",
+      "name": "Lumbini Hut",
+      "category": "Restaurant · Takeout",
+      "city": "Ajax",
+      "address": "60 Randall Dr",
+      "url": "https://lumbinihut.com/indian-restaurant-bowmanville/",
+      "rating": 0.0,
+      "v2": false
+    },
+    {
+      "id": "d5",
+      "name": "Simply South",
+      "category": "Restaurant · Takeout",
+      "city": "Oshawa",
+      "address": "472 Taunton Rd W Unit 5",
+      "url": "https://simplysouth.ca/",
+      "rating": 0.0,
+      "v2": false
+    },
+    {
+      "id": "d6",
+      "name": "Gupshup – Indian Cuisine",
+      "category": "Restaurant · Takeout",
+      "city": "Clarington (Bowmanville)",
+      "address": "136 King St E Unit 5",
+      "url": "https://gupshupsocials.com/",
+      "rating": 0.0,
+      "v2": false
+    },
+    {
+      "id": "d43",
+      "name": "Mehfill Indian Cuisine",
+      "category": "Restaurant · Takeout",
+      "city": "Whitby",
+      "address": "131 Brock St N",
+      "url": "https://www.mehfill.ca/locations/whitby",
+      "rating": 0.0,
+      "v2": false
+    },
+    {
+      "id": "d44",
+      "name": "Namak Handi",
+      "category": "Restaurant · Takeout",
+      "city": "Whitby",
+      "address": "126 Brock St S",
+      "url": "http://namakhandi.ca/",
+      "rating": 0.0,
+      "v2": false
+    },
+    {
+      "id": "d45",
+      "name": "Charminar Indian Cuisine",
+      "category": "Restaurant · Takeout",
+      "city": "Whitby",
+      "address": "114 Dundas St E Unit 103A",
+      "url": "https://charminarindiancuisine.com/whitby.html",
+      "rating": 0.0,
+      "v2": false
+    },
+    {
+      "id": "d46",
+      "name": "Mumbay Grill",
+      "category": "Restaurant · Takeout",
+      "city": "Ajax",
+      "address": "619 Kingston Rd W",
+      "url": "http://www.mumbaygrill.com/",
+      "rating": 0.0,
+      "v2": false
+    },
+    {
+      "id": "d47",
+      "name": "Amiirtham South Indian Restaurant",
+      "category": "Restaurant · Takeout",
+      "city": "Ajax",
+      "address": "161 Harwood Ave N #4B",
+      "url": "https://www.amiirtham.ca/",
+      "rating": 0.0,
+      "v2": false
+    },
+    {
+      "id": "d48",
+      "name": "Madras Express",
+      "category": "Restaurant · Takeout",
+      "city": "Ajax",
+      "address": "190 Harwood Ave S",
+      "url": "http://madrasexpress.ca/",
+      "rating": 0.0,
+      "v2": false
+    },
+    {
+      "id": "d49",
+      "name": "Biryaniwalla Pickering",
+      "category": "Restaurant · Takeout",
+      "city": "Pickering",
+      "address": "2460 Brock Rd Unit C-16",
+      "url": "https://thebiryaniwalla.com/pickering-home.html",
+      "rating": 0.0,
+      "v2": false
+    },
+    {
+      "id": "d50",
+      "name": "Royal Darbar",
+      "category": "Restaurant · Takeout",
+      "city": "Oshawa",
+      "address": "633 King St E",
+      "url": "https://royaldarbaroshawa.com/",
+      "rating": 0.0,
+      "v2": false
+    },
+    {
+      "id": "d51",
+      "name": "Dosa and Biryani House",
+      "category": "Restaurant · Takeout",
+      "city": "Oshawa",
+      "address": "9a Bond St W",
+      "url": "https://www.dosaandbiryanihouse.ca/",
+      "rating": 0.0,
+      "v2": false
+    },
+    {
+      "id": "d52",
+      "name": "Samosa Fusion and Sweets",
+      "category": "Restaurant · Takeout",
+      "city": "Clarington (Bowmanville)",
+      "address": "100 Mearns Ave #12",
+      "url": "https://samosafusion.ca/",
+      "rating": 0.0,
+      "v2": false
+    },
+    {
+      "id": "d53",
+      "name": "Chaalo Oshawa",
+      "category": "Restaurant · Takeout",
+      "city": "Oshawa",
+      "address": "1812 Simcoe St N",
+      "url": "http://www.chaalooshawa.com/",
+      "rating": 0.0,
+      "v2": false
+    },
+    {
+      "id": "d54",
+      "name": "Food Time Restaurant",
+      "category": "Restaurant · Takeout",
+      "city": "Whitby",
+      "address": "3555 Thickson Rd N",
+      "url": "http://foodtime.ca/",
+      "rating": 0.0,
+      "v2": false
+    },
+    {
+      "id": "d55",
+      "name": "KP&R Tandoori Grill",
+      "category": "Restaurant · Takeout",
+      "city": "Oshawa",
+      "address": "11 Taunton Rd E",
+      "url": "http://www.kingpitaandrice.com/",
+      "rating": 0.0,
+      "v2": false
+    },
+    {
+      "id": "d7",
+      "name": "Rajdhani Sweets & Restaurant",
+      "category": "Bakery",
+      "city": "Pickering",
+      "address": "1550 Kingston Rd Unit 1",
+      "url": "https://rajdhanisweets.ca/",
+      "rating": 0.0,
+      "v2": false
+    },
+    {
+      "id": "d8",
+      "name": "Rajdhani Sweets & Restaurant",
+      "category": "Bakery",
+      "city": "Oshawa",
+      "address": "1295 Ritson Rd N",
+      "url": "https://rajdhanisweets.ca/",
+      "rating": 0.0,
+      "v2": false
+    },
+    {
+      "id": "d9",
+      "name": "Al-Karam Sweets",
+      "category": "Bakery",
+      "city": "Scarborough",
+      "address": "3001 Markham Rd",
+      "url": "http://alkaramsweets.com/",
+      "rating": 0.0,
+      "v2": false
+    },
+    {
+      "id": "d10",
+      "name": "Annapurna's Mithai Shoppe",
+      "category": "Bakery",
+      "city": "Scarborough",
+      "address": "1544 Warden Ave",
+      "url": "https://mithaishoppe.ca/",
+      "rating": 0.0,
+      "v2": false
+    },
+    {
+      "id": "d11",
+      "name": "S. Motiram Sweets & Restaurant",
+      "category": "Bakery",
+      "city": "Scarborough",
+      "address": "2608 Eglinton Ave E",
+      "url": "https://smotiramsweets.ca/",
+      "rating": 0.0,
+      "v2": false
+    },
+    {
+      "id": "d12",
+      "name": "Gwalia Sweets & Restaurant",
+      "category": "Bakery",
+      "city": "Scarborough",
+      "address": "1960 Ellesmere Rd Unit 1",
+      "url": "https://gwaliasweets.ca/",
+      "rating": 0.0,
+      "v2": false
+    },
+    {
+      "id": "d13",
+      "name": "Vinland Take-Out and Catering",
+      "category": "Restaurant · Takeout",
+      "city": "Oshawa",
+      "address": "1251 Simcoe St N Unit 1,2",
+      "url": "https://www.kmutrading.com/",
+      "rating": 0.0,
+      "v2": false
+    },
+    {
+      "id": "d14",
+      "name": "Kerala Hut Ajax",
+      "category": "Restaurant · Takeout",
+      "city": "Ajax",
+      "address": "269 Kingston Rd E",
+      "url": "https://www.instagram.com/kerala_hutt/",
+      "rating": 0.0,
+      "v2": false
+    },
+    {
+      "id": "d15",
+      "name": "Sivamma Tiffins",
+      "category": "Restaurant · Takeout",
+      "city": "Ajax",
+      "address": "269 Kingston Rd E Unit 1",
+      "url": "https://www.sivammatiffins.com/",
+      "rating": 0.0,
+      "v2": false
+    },
+    {
+      "id": "d16",
+      "name": "Vinland Supermarket",
+      "category": "Grocery",
+      "city": "Oshawa",
+      "address": "1251 Simcoe St N",
+      "url": "https://www.kmutrading.com/",
+      "rating": 0.0,
+      "v2": false
+    },
+    {
+      "id": "d17",
+      "name": "Desi Cart Groceries and Convenience",
+      "category": "Grocery",
+      "city": "Oshawa",
+      "address": "1214 Simcoe St N",
+      "url": "https://desicarttoronto.com/",
+      "rating": 0.0,
+      "v2": false
+    },
+    {
+      "id": "d18",
+      "name": "Panchvati Supermarket",
+      "category": "Grocery",
+      "city": "Oshawa",
+      "address": "1053 Simcoe St N",
+      "url": "http://www.panchvati.ca/",
+      "rating": 0.0,
+      "v2": false
+    },
+    {
+      "id": "d19",
+      "name": "Star Supermarket",
+      "category": "Grocery",
+      "city": "Whitby",
+      "address": "701 Rossland Rd E Unit 13",
+      "url": "https://starsupermarket.ca/",
+      "rating": 0.0,
+      "v2": false
+    },
+    {
+      "id": "d20",
+      "name": "Pak Halal Meat and Grocery",
+      "category": "Grocery",
+      "city": "Oshawa",
+      "address": "302 Stevenson Rd N",
+      "url": "https://pakhalalfoods.ca/",
+      "rating": 0.0,
+      "v2": false
+    },
+    {
+      "id": "d40",
+      "name": "Fresh Grocery Depot",
+      "category": "Grocery",
+      "city": "Whitby",
+      "address": "1618 Dundas St E",
+      "url": "http://www.freshgrocerydepot.ca/",
+      "rating": 0.0,
+      "v2": false
+    },
+    {
+      "id": "d41",
+      "name": "Namaste Indian Supermarket",
+      "category": "Grocery",
+      "city": "Ajax",
+      "address": "85 Kingston Rd E Unit 13–15",
+      "url": "https://www.namastegrocery.ca/",
+      "rating": 0.0,
+      "v2": false
+    },
+    {
+      "id": "d42",
+      "name": "Panchvati Supermarket (Ajax branch)",
+      "category": "Grocery",
+      "city": "Ajax",
+      "address": "18 Harwood Ave S",
+      "url": "http://www.panchvati.ca/",
+      "rating": 0.0,
+      "v2": false
+    },
+    {
+      "id": "d22",
+      "name": "Devi Mandir",
+      "category": "Temple",
+      "city": "Pickering",
+      "address": "2590 Brock Rd",
+      "url": "http://www.devimandir.com/",
+      "rating": 0.0,
+      "v2": false
+    },
+    {
+      "id": "d23",
+      "name": "Sankat Mochan Hanuman Mandir and Cultural Centre",
+      "category": "Temple",
+      "city": "Ajax",
+      "address": "339 Westney Rd S #101",
+      "url": "https://www.smhmajax.ca/",
+      "rating": 0.0,
+      "v2": false
+    },
+    {
+      "id": "d24",
+      "name": "Pickering Aruljothy Sivan Temple",
+      "category": "Temple",
+      "city": "Pickering",
+      "address": "1734 Orangebrook Ct Unit 10",
+      "url": "https://tamilcanadianpages.ca/temples/pickering-aruljothy-sivan-temple-pickering",
+      "rating": 0.0,
+      "v2": false
+    },
+    {
+      "id": "d25",
+      "name": "Sri Swarnakarshana Gnana Bhairvar Kovil",
+      "category": "Temple",
+      "city": "Oshawa",
+      "address": "450 Taunton Rd E",
+      "url": "http://www.bhairavar.ca/",
+      "rating": 0.0,
+      "v2": false
+    },
+    {
+      "id": "d26",
+      "name": "SV Temple of Durham",
+      "category": "Temple",
+      "city": "Oshawa",
+      "address": "360 King St W",
+      "url": "http://www.svtempleofdurham.ca/",
+      "rating": 0.0,
+      "v2": false
+    },
+    {
+      "id": "d27",
+      "name": "Sri Nava Durga Hindu Temple",
+      "category": "Temple",
+      "city": "Oshawa",
+      "address": "333 King St W Unit 5 & 6",
+      "url": "https://www.facebook.com/navadurga.hindutemple/",
+      "rating": 0.0,
+      "v2": false
+    },
+    {
+      "id": "d28",
+      "name": "Shri Arunachaleswarar Temple Oshawa",
+      "category": "Temple",
+      "city": "Oshawa",
+      "address": "462 Taunton Rd W Unit 6",
+      "url": "",
+      "rating": 0.0,
+      "v2": false
+    },
+    {
+      "id": "d29",
+      "name": "BAPS Shri Swaminarayan Mandir",
+      "category": "Temple",
+      "city": "Toronto",
+      "address": "61 Claireville Dr",
+      "url": "https://baps.org/toronto",
+      "rating": 0.0,
+      "v2": false
+    },
+    {
+      "id": "d30",
+      "name": "Sri Nagapooshani Ambika Sametha Sri Nagalingeswara Swamy Temple",
+      "category": "Temple",
+      "city": "Scarborough",
+      "address": "1830 Ellesmere Rd",
+      "url": "https://srinagapooshani.com",
+      "rating": 0.0,
+      "v2": false
+    },
+    {
+      "id": "d31",
+      "name": "Sri Ayyappa Samajam of Ontario",
+      "category": "Temple",
+      "city": "Scarborough",
+      "address": "635 Middlefield Rd",
+      "url": "https://ayyappan.ca",
+      "rating": 0.0,
+      "v2": false
+    },
+    {
+      "id": "d32",
+      "name": "ISKCON Toronto",
+      "category": "Temple",
+      "city": "Toronto",
+      "address": "243 Avenue Rd",
+      "url": "https://torontokrishna.com",
+      "rating": 0.0,
+      "v2": false
+    },
+    {
+      "id": "d33",
+      "name": "Hindu Sabha Mandir",
+      "category": "Temple",
+      "city": "Brampton",
+      "address": "9225 The Gore Rd",
+      "url": "https://hindusabhatemple.com",
+      "rating": 0.0,
+      "v2": false
+    },
+    {
+      "id": "d21",
+      "name": "Indian Business",
+      "category": "Business",
+      "city": "Durham",
+      "address": "",
+      "url": "",
+      "rating": 0.0,
+      "v2": true
+    }
+  ]
+}

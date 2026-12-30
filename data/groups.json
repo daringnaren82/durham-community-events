@@ -1,0 +1,254 @@
+{
+  "note": "Joinable groups mirrored from the Android app's SeedData.groupLinks (Models.kt). Only real, verified groups.",
+  "count": 31,
+  "groups": [
+    {
+      "id": "gl20",
+      "name": "Durham Champions Cricket Club",
+      "platform": "Web",
+      "category": "Sports",
+      "detail": "Cricket club · Ajax",
+      "url": "https://durhamchampionscricketclub.ca/"
+    },
+    {
+      "id": "gl21",
+      "name": "Durham Cricket Academy",
+      "platform": "Web",
+      "category": "Sports",
+      "detail": "Cricket academy · Ajax",
+      "url": "https://durhamcricketacademy.ca"
+    },
+    {
+      "id": "gl22",
+      "name": "Whitby Cricket",
+      "platform": "Instagram",
+      "category": "Sports",
+      "detail": "Cricket club · Whitby",
+      "url": "https://www.instagram.com/whitbycricketcanada/"
+    },
+    {
+      "id": "gl23",
+      "name": "Durham Pickleball Group",
+      "platform": "Facebook",
+      "category": "Sports",
+      "detail": "Pickleball group · Durham-wide",
+      "url": "https://www.facebook.com/groups/1477748739381497/"
+    },
+    {
+      "id": "gl24",
+      "name": "Pickleplex Social Club – Pickering",
+      "platform": "Web",
+      "category": "Sports",
+      "detail": "Pickleball club · Pickering",
+      "url": "https://pickleplex.ca/locations/pickering/"
+    },
+    {
+      "id": "gl25",
+      "name": "HiSports Durham Sportsplex",
+      "platform": "Web",
+      "category": "Sports",
+      "detail": "Sportsplex offering pickleball · Oshawa",
+      "url": "http://www.hisports.ca/"
+    },
+    {
+      "id": "gl26",
+      "name": "Rally Sports Club",
+      "platform": "Web",
+      "category": "Sports",
+      "detail": "Sports club offering pickleball · Oshawa",
+      "url": "https://www.rallysportsclub.ca/"
+    },
+    {
+      "id": "gl27",
+      "name": "Echelon Community Athletics – Durham Pickleball",
+      "platform": "Instagram",
+      "category": "Sports",
+      "detail": "Pickleball community · Whitby",
+      "url": "https://www.instagram.com/p/Dg3dVmogSpC/"
+    },
+    {
+      "id": "gl28",
+      "name": "Whitby-Brooklin Pickleball Association",
+      "platform": "Web",
+      "category": "Sports",
+      "detail": "Pickleball schedule & drop-in · Whitby",
+      "url": "https://whitbyiq.ca/news/whitby-s-winter-drop-in-sports-schedule-starts-jan-4-at-fieldgate-and-in-brookli/"
+    },
+    {
+      "id": "gl29",
+      "name": "Rally Sports Club – Badminton",
+      "platform": "Web",
+      "category": "Sports",
+      "detail": "Badminton club · Oshawa",
+      "url": "https://www.rallysportsclub.ca/badminton.php"
+    },
+    {
+      "id": "gl30",
+      "name": "Durham & Clarington Sports Club",
+      "platform": "Web",
+      "category": "Sports",
+      "detail": "Sports club offering badminton · Oshawa",
+      "url": "https://www.durhamclaringtonsportsclub.com"
+    },
+    {
+      "id": "gl31",
+      "name": "Prime Sports – Badminton & Pickleball",
+      "platform": "Web",
+      "category": "Sports",
+      "detail": "Sports centre offering badminton & pickleball · Whitby",
+      "url": "http://www.primesportscentre.ca/"
+    },
+    {
+      "id": "gl32",
+      "name": "Whitby Junior Badminton Club",
+      "platform": "Web",
+      "category": "Sports",
+      "detail": "Junior badminton club (juniors only) · Whitby",
+      "url": "http://whitbyjuniorbadmintonclub.com/"
+    },
+    {
+      "id": "gl1",
+      "name": "Pickering Masters Swim Club",
+      "platform": "WhatsApp",
+      "category": "Sports",
+      "detail": "Weekly swims · Pickering",
+      "url": "https://chat.whatsapp.com/JGHFxTkNnwtLNcaWRgK5CJ"
+    },
+    {
+      "id": "gl2",
+      "name": "Pickering Masters Swim Club",
+      "platform": "Facebook",
+      "category": "Sports",
+      "detail": "Weekly swims · Pickering",
+      "url": "https://www.facebook.com/groups/PickeringMSC"
+    },
+    {
+      "id": "gl33",
+      "name": "Oshawa Senior Community Centres 55+ (OSCC55+)",
+      "platform": "Web",
+      "category": "Seniors",
+      "detail": "55+ recreation, wellness & social programs · Oshawa",
+      "url": "https://www.oscc.ca/"
+    },
+    {
+      "id": "gl34",
+      "name": "Whitby 55+ Recreation Centre",
+      "platform": "Web",
+      "category": "Seniors",
+      "detail": "55+ recreation programs & services · Whitby",
+      "url": "https://www.whitby.ca/community-and-people/55plus-programs-and-services/where-to-find-us/"
+    },
+    {
+      "id": "gl35",
+      "name": "Ajax Seniors Club",
+      "platform": "Web",
+      "category": "Seniors",
+      "detail": "55+ community club & activities · Ajax",
+      "url": "https://www.ajaxseniorsclub.ca/"
+    },
+    {
+      "id": "gl36",
+      "name": "Bowmanville Older Adult Association (BOAA)",
+      "platform": "Web",
+      "category": "Seniors",
+      "detail": "Older adults 55+ activities & wellness · Clarington (Bowmanville)",
+      "url": "http://www.bowmanvilleolderadults.com/"
+    },
+    {
+      "id": "gl37",
+      "name": "PROBUS Club of Ajax",
+      "platform": "Web",
+      "category": "Seniors",
+      "detail": "Retired & semi-retired professionals 55+ club · Ajax",
+      "url": "https://www.ajaxprobus.com/"
+    },
+    {
+      "id": "gl38",
+      "name": "PROBUS Club of Durham West",
+      "platform": "Web",
+      "category": "Seniors",
+      "detail": "Retired & semi-retired professionals 55+ club · Ajax",
+      "url": "https://durhamwestprobus.org/page-18068"
+    },
+    {
+      "id": "gl39",
+      "name": "PROBUS Club of Oshawa",
+      "platform": "Web",
+      "category": "Seniors",
+      "detail": "Retired & semi-retired professionals 55+ club · Oshawa",
+      "url": "https://oshawa.probuscanada.ca/"
+    },
+    {
+      "id": "gl40",
+      "name": "PROBUS Club of Whitby-Brooklin",
+      "platform": "Web",
+      "category": "Seniors",
+      "detail": "Retired & semi-retired professionals 55+ club · Whitby",
+      "url": "https://whitbybrooklinprobus.wildapricot.org/"
+    },
+    {
+      "id": "gl41",
+      "name": "Durham Central PROBUS Club",
+      "platform": "Web",
+      "category": "Seniors",
+      "detail": "Retired & semi-retired professionals 55+ club · Whitby",
+      "url": "https://durhamcentralprobus.ca/About-Us"
+    },
+    {
+      "id": "gl42",
+      "name": "PROBUS Pickering Millennium",
+      "platform": "Web",
+      "category": "Seniors",
+      "detail": "Retired & semi-retired professionals 55+ club · Pickering",
+      "url": "https://probuspickeringmillennium.ca/Recurring-Activites"
+    },
+    {
+      "id": "gl10",
+      "name": "Eyes On Durham",
+      "platform": "Facebook",
+      "category": "Durham Connects",
+      "detail": "The big Durham community group",
+      "url": "https://www.facebook.com/groups/eyesondurham"
+    },
+    {
+      "id": "gl11",
+      "name": "Toronto Business & Networking Club",
+      "platform": "Meetup",
+      "category": "Job Fairs",
+      "detail": "Job-seeker workshops & networking · Toronto",
+      "url": "https://www.meetup.com/toronto-business-networking-club2/"
+    },
+    {
+      "id": "gl12",
+      "name": "Neurodivergent Careers and Job Hunting",
+      "platform": "Facebook",
+      "category": "Job Fairs",
+      "detail": "80K+ members · job hunting & career support",
+      "url": "https://facebook.com/groups/neurodivergentcareers"
+    },
+    {
+      "id": "gl14",
+      "name": "Agile Brigade",
+      "platform": "Meetup",
+      "category": "Education",
+      "detail": "2,610 members · agile & PM learning · Pickering",
+      "url": "https://www.meetup.com/en-au/agile-brigade/"
+    },
+    {
+      "id": "gl15",
+      "name": "Build Your Confidence With Toastmasters (Pickering-Oshawa)",
+      "platform": "Meetup",
+      "category": "Education",
+      "detail": "Public-speaking & leadership · weekly · Whitby / Ajax",
+      "url": "https://www.meetup.com/build-your-confidence-with-toastmasters-pickering-oshawa/"
+    },
+    {
+      "id": "gl16",
+      "name": "Practical Philosophy Club – Ontario",
+      "platform": "Meetup",
+      "category": "Education",
+      "detail": "Weekly critical-thinking · Tuesdays 7pm · Pickering",
+      "url": "https://www.meetup.com/practical-philosophy-club-ontario/"
+    }
+  ]
+}
