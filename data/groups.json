@@ -1,6 +1,6 @@
 {
   "note": "Joinable groups mirrored from the Android app's SeedData.groupLinks (Models.kt). Only real, verified groups.",
-  "count": 31,
+  "count": 48,
   "groups": [
     {
       "id": "gl20",
@@ -249,6 +249,142 @@
       "category": "Education",
       "detail": "Weekly critical-thinking · Tuesdays 7pm · Pickering",
       "url": "https://www.meetup.com/practical-philosophy-club-ontario/"
+    },
+    {
+      "id": "gl43",
+      "name": "Whitby parkrun",
+      "platform": "Web",
+      "category": "Sports",
+      "detail": "Free weekly 5k · Saturdays 9am · Whitby",
+      "url": "https://www.parkrun.ca/whitby/"
+    },
+    {
+      "id": "gl44",
+      "name": "Duffins Trail parkrun",
+      "platform": "Web",
+      "category": "Sports",
+      "detail": "Free weekly 5k · Saturdays 9am · Ajax",
+      "url": "https://www.parkrun.ca/duffinstrail/"
+    },
+    {
+      "id": "gl45",
+      "name": "Barton Trail parkrun",
+      "platform": "Web",
+      "category": "Sports",
+      "detail": "Free weekly 5k · Saturdays 9am · Uxbridge",
+      "url": "https://www.parkrun.ca/bartontrail/"
+    },
+    {
+      "id": "gl46",
+      "name": "Running Room Whitby Run Club",
+      "platform": "Facebook",
+      "category": "Sports",
+      "detail": "Free run club · Wednesdays 6pm · Whitby",
+      "url": "https://www.facebook.com/groups/322740047416"
+    },
+    {
+      "id": "gl47",
+      "name": "Running Room Oshawa Run Club",
+      "platform": "Web",
+      "category": "Sports",
+      "detail": "Free run club · Wednesdays 7pm & Sundays 8:30am · Oshawa",
+      "url": "https://ca.shop.runningroom.com/en_ca/oshawa-store"
+    },
+    {
+      "id": "gl48",
+      "name": "Ajax Wannabes",
+      "platform": "Facebook",
+      "category": "Sports",
+      "detail": "Run club · Ajax",
+      "url": "https://www.facebook.com/groups/154576545091534"
+    },
+    {
+      "id": "gl49",
+      "name": "Running Waters",
+      "platform": "Instagram",
+      "category": "Sports",
+      "detail": "Inclusive run community · Saturdays 7:30am & Mondays 6:30pm · Durham",
+      "url": "https://www.instagram.com/running__waters/"
+    },
+    {
+      "id": "gl50",
+      "name": "Clarington Run Club",
+      "platform": "Instagram",
+      "category": "Sports",
+      "detail": "Run club · Clarington",
+      "url": "https://www.instagram.com/claringtonrunclub/"
+    },
+    {
+      "id": "gl51",
+      "name": "Darlington Run Club",
+      "platform": "Instagram",
+      "category": "Sports",
+      "detail": "Run club · Thursdays 7pm · Clarington",
+      "url": "https://www.instagram.com/darlington_runclub/"
+    },
+    {
+      "id": "gl52",
+      "name": "Brooklin Beer Runners",
+      "platform": "Facebook",
+      "category": "Sports",
+      "detail": "Social run club · Wednesdays 6:30pm · Brooklin",
+      "url": "https://www.facebook.com/groups/887591315468181/"
+    },
+    {
+      "id": "gl53",
+      "name": "Good Morning Run Club",
+      "platform": "Instagram",
+      "category": "Sports",
+      "detail": "Run club · Sundays 8am · Durham",
+      "url": "https://www.instagram.com/goodmorning_runclub/"
+    },
+    {
+      "id": "gl54",
+      "name": "Port Perry Run Club",
+      "platform": "Instagram",
+      "category": "Sports",
+      "detail": "Run club · Tuesdays 7pm · Port Perry",
+      "url": "https://www.instagram.com/portperryrunclub/"
+    },
+    {
+      "id": "gl55",
+      "name": "North Oshawa Casual Runners",
+      "platform": "Facebook",
+      "category": "Sports",
+      "detail": "Casual run group · Oshawa",
+      "url": "https://www.facebook.com/groups/753088453612469/"
+    },
+    {
+      "id": "gl56",
+      "name": "Oshawa North Run Club",
+      "platform": "Instagram",
+      "category": "Sports",
+      "detail": "Run club · Tuesdays & Sundays 4pm · Oshawa",
+      "url": "https://www.instagram.com/oshawanorthrun/"
+    },
+    {
+      "id": "gl57",
+      "name": "Durham Region Queer Running Club",
+      "platform": "Instagram",
+      "category": "Sports",
+      "detail": "Run club · Tuesdays 6:30pm · Durham",
+      "url": "https://www.instagram.com/queerrunningdurhamregion/"
+    },
+    {
+      "id": "gl58",
+      "name": "Running Walking Maniacs Clarington & Port Hope",
+      "platform": "Facebook",
+      "category": "Sports",
+      "detail": "Run & walk group · Clarington",
+      "url": "https://www.facebook.com/groups/850697991717512/"
+    },
+    {
+      "id": "gl59",
+      "name": "Short Fast Hikes",
+      "platform": "Meetup",
+      "category": "Sports",
+      "detail": "Hiking group · Scarborough, Pickering, Ajax, Oshawa",
+      "url": "https://www.meetup.com/short-fast-hikes-scarborough-pickering-ajax/"
     }
   ]
 }
