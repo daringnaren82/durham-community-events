@@ -1,0 +1,18 @@
+# Render Blueprint for the Durham Community events backend.
+# Place this file at the ROOT of the Git repository you deploy from.
+# If you push the backend/ folder as its own repo, it is already at the root.
+# If you push the whole gta-durham-community-app folder, move this file to
+# that repo's root and add `rootDir: backend` under the service.
+services:
+  - type: web
+    name: durham-community-events
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /api/health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.0
+      - key: TICKETMASTER_API_KEY
+        sync: false
