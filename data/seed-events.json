@@ -1,6 +1,6 @@
 {
   "note": "Seed events mirrored from the Android app's SeedData.events (Models.kt). Dates are display strings exactly as shown in the app.",
-  "count": 32,
+  "count": 52,
   "seed_events": [
     {
       "id": "e1",
@@ -353,6 +353,226 @@
       "url": "https://events.kilikood.ca/events/mg-sreekumar-live-toronto",
       "venue": "Canada Event Centre, Whitby",
       "price": "$0–$200"
+    },
+    {
+      "id": "e33",
+      "title": "Holiday LEGO",
+      "city": "Ajax",
+      "date": "Sat, Jan 2 · 10am–12pm",
+      "rsvps": 0,
+      "category": "library",
+      "url": "https://ajaxlibrary.libnet.info/event/4465528",
+      "venue": "McLean Branch & Makerspace, Ajax Public Library",
+      "price": null
+    },
+    {
+      "id": "e34",
+      "title": "Afghan Women's Organization Refugee and Immigrant Services",
+      "city": "Ajax",
+      "date": "Mon, Jan 4 · 1–2pm",
+      "rsvps": 0,
+      "category": "library",
+      "url": "https://ajaxlibrary.libnet.info/event/4473917",
+      "venue": "Main Branch, Ajax Public Library",
+      "price": null
+    },
+    {
+      "id": "e35",
+      "title": "Family D&D",
+      "city": "Ajax",
+      "date": "Sat, Jan 9 · 10am–12pm",
+      "rsvps": 0,
+      "category": "library",
+      "url": "https://ajaxlibrary.libnet.info/event/4473240",
+      "venue": "Main Branch, Ajax Public Library",
+      "price": null
+    },
+    {
+      "id": "e36",
+      "title": "Lego and Lagers",
+      "city": "Ajax",
+      "date": "Wed, Jan 13 · 7–9pm",
+      "rsvps": 0,
+      "category": "library",
+      "url": "https://ajaxlibrary.libnet.info/event/4472625",
+      "venue": "Ajax Centre for the Arts (19+)",
+      "price": null
+    },
+    {
+      "id": "e37",
+      "title": "Writer's Group",
+      "city": "Ajax",
+      "date": "Thu, Jan 14 · 6:30–8:30pm",
+      "rsvps": 0,
+      "category": "library",
+      "url": "https://ajaxlibrary.libnet.info/event/4474417",
+      "venue": "Main Branch, Ajax Public Library",
+      "price": null
+    },
+    {
+      "id": "e38",
+      "title": "Mother Goose with EarlyON (0–18 months)",
+      "city": "Pickering",
+      "date": "Mon, Jan 4 · 1:30–3pm",
+      "rsvps": 0,
+      "category": "library",
+      "url": "https://cal.pickeringlibrary.ca/event/mother-goose-earlyon-0-18-months-63238",
+      "venue": "George Ashe Library, Pickering Public Library",
+      "price": null
+    },
+    {
+      "id": "e39",
+      "title": "Senior Social",
+      "city": "Pickering",
+      "date": "Tue, Jan 5 · 1–3pm",
+      "rsvps": 0,
+      "category": "library",
+      "url": "https://cal.pickeringlibrary.ca/event/seniors-social-24014",
+      "venue": "Central Library, Pickering Public Library",
+      "price": null
+    },
+    {
+      "id": "e40",
+      "title": "After School Club (4–12 yrs)",
+      "city": "Pickering",
+      "date": "Tue, Jan 6 · 3–5pm",
+      "rsvps": 0,
+      "category": "library",
+      "url": "https://cal.pickeringlibrary.ca/event/after-school-club-4-12-yrs-61282",
+      "venue": "Greenwood Heritage Library, Pickering Public Library",
+      "price": null
+    },
+    {
+      "id": "e41",
+      "title": "Get Ready to Work in Canada",
+      "city": "Pickering",
+      "date": "Thu, Jan 7 · 1–2:30pm",
+      "rsvps": 0,
+      "category": "library",
+      "url": "https://cal.pickeringlibrary.ca/event/hold-denc-job-workshops-47105",
+      "venue": "Central Library, Pickering Public Library",
+      "price": null
+    },
+    {
+      "id": "e42",
+      "title": "Time to Sign: Learning American Sign Language (0–5 yrs)",
+      "city": "Pickering",
+      "date": "Fri, Jan 8 · 10–10:45am",
+      "rsvps": 0,
+      "category": "library",
+      "url": "https://cal.pickeringlibrary.ca/event/time-sign-learning-american-sign-language-0-5-yrs-59597",
+      "venue": "Central Library, Pickering Public Library",
+      "price": null
+    },
+    {
+      "id": "e43",
+      "title": "STEAM Saturday",
+      "city": "Oshawa",
+      "date": "Sat, Jan 2 · 2–4pm",
+      "rsvps": 0,
+      "category": "library",
+      "url": "https://oshlib.bibliocommons.com/v2/events/6ad62da5fee2d21deb244769",
+      "venue": "Delpark Homes Centre Branch, Oshawa Public Libraries",
+      "price": null
+    },
+    {
+      "id": "e44",
+      "title": "Family Story Time",
+      "city": "Oshawa",
+      "date": "Mon, Jan 4 · 10:15–10:45am",
+      "rsvps": 0,
+      "category": "library",
+      "url": "https://oshlib.bibliocommons.com/v2/events/6ad629dede300e00451b60c3",
+      "venue": "Delpark Homes Centre Branch, Oshawa Public Libraries",
+      "price": null
+    },
+    {
+      "id": "e45",
+      "title": "Family Music and Movement with EarlyON",
+      "city": "Oshawa",
+      "date": "Tue, Jan 5 · 10–10:45am",
+      "rsvps": 0,
+      "category": "library",
+      "url": "https://oshlib.bibliocommons.com/v2/events/6ad62b03de300e00451b616d",
+      "venue": "McLaughlin Branch, Oshawa Public Libraries",
+      "price": null
+    },
+    {
+      "id": "e46",
+      "title": "Neighbourhood Play Date",
+      "city": "Oshawa",
+      "date": "Tue, Jan 5 · 10–10:45am",
+      "rsvps": 0,
+      "category": "library",
+      "url": "https://oshlib.bibliocommons.com/v2/events/6ad62d14e06996003a847f2b",
+      "venue": "Delpark Homes Centre Branch, Oshawa Public Libraries",
+      "price": null
+    },
+    {
+      "id": "e47",
+      "title": "Sensory Zone",
+      "city": "Oshawa",
+      "date": "Tue, Jan 5 · 4–5pm",
+      "rsvps": 0,
+      "category": "library",
+      "url": "https://oshlib.bibliocommons.com/v2/events/6ad62ba429c3d6003330ef01",
+      "venue": "McLaughlin Branch, Oshawa Public Libraries",
+      "price": null
+    },
+    {
+      "id": "e48",
+      "title": "Snowman Adventures",
+      "city": "Clarington",
+      "date": "Sat, Jan 2 · 10:30–11:30am",
+      "rsvps": 0,
+      "category": "library",
+      "url": "https://events.cplma.ca/event/4077032",
+      "venue": "Bowmanville Library, Clarington Public Library",
+      "price": null
+    },
+    {
+      "id": "e49",
+      "title": "Tween Night: Games Galore",
+      "city": "Clarington",
+      "date": "Wed, Jan 6 · 6–7pm",
+      "rsvps": 0,
+      "category": "library",
+      "url": "https://events.cplma.ca/event/4087261",
+      "venue": "Bowmanville Library, Clarington Public Library",
+      "price": null
+    },
+    {
+      "id": "e50",
+      "title": "Multilingual Storytime: French",
+      "city": "Clarington",
+      "date": "Mon, Jan 11 · 10–10:30am",
+      "rsvps": 0,
+      "category": "library",
+      "url": "https://events.cplma.ca/event/4096913",
+      "venue": "Bowmanville Library, Clarington Public Library",
+      "price": null
+    },
+    {
+      "id": "e51",
+      "title": "Multilingual Storytime: Spanish",
+      "city": "Clarington",
+      "date": "Sat, Jan 16 · 10:30–11:15am",
+      "rsvps": 0,
+      "category": "library",
+      "url": "https://events.cplma.ca/event/4085127",
+      "venue": "Bowmanville Library, Clarington Public Library",
+      "price": null
+    },
+    {
+      "id": "e52",
+      "title": "Multilingual Storytime: Hindi & Urdu",
+      "city": "Clarington",
+      "date": "Sat, Jan 23 · 10:30–11:30am",
+      "rsvps": 0,
+      "category": "library",
+      "url": "https://events.cplma.ca/event/4087996",
+      "venue": "Bowmanville Library, Clarington Public Library",
+      "price": null
     }
   ]
 }
