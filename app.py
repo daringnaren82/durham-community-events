@@ -7,6 +7,7 @@ Android app:
   * libcal          — Whitby Public Library program feeds (RSS, keyless)
   * durham_calendar — Region of Durham month calendar (HTML, keyless)
   * ticketmaster    — Ticketmaster Discovery API (needs free API key)
+  * seatgeek        — SeatGeek Platform API (needs free Client ID)
 
 Plus a static Hindu festival calendar (37 festivals, 2027) at /api/festivals.
 
@@ -34,7 +35,7 @@ from zoneinfo import ZoneInfo
 from fastapi import FastAPI, HTTPException, Query
 from fastapi.responses import JSONResponse
 
-from sources import durham, festivals, libcal, ticketmaster
+from sources import durham, festivals, libcal, seatgeek, ticketmaster
 from sources.models import Event, dedupe
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s: %(message)s")
@@ -78,8 +79,9 @@ async def refresh_all() -> dict:
             libcal_events, libcal_status = await asyncio.to_thread(libcal.fetch)
             durham_events, durham_status = await asyncio.to_thread(durham.fetch)
             tm_events, tm_status = await asyncio.to_thread(ticketmaster.fetch)
+            sg_events, sg_status = await asyncio.to_thread(seatgeek.fetch)
 
-            merged = dedupe([*libcal_events, *durham_events, *tm_events])
+            merged = dedupe([*libcal_events, *durham_events, *tm_events, *sg_events])
             merged.sort(key=lambda e: (e.start or "9999", e.title.lower()))
 
             _cache["events"] = merged
@@ -88,9 +90,10 @@ async def refresh_all() -> dict:
                 "libcal": libcal_status,
                 "durham_calendar": durham_status,
                 "ticketmaster": tm_status,
+                "seatgeek": sg_status,
             }
-            log.info("Refresh done: %d events (libcal=%d, durham=%d, ticketmaster=%d)",
-                     len(merged), len(libcal_events), len(durham_events), len(tm_events))
+            log.info("Refresh done: %d events (libcal=%d, durham=%d, ticketmaster=%d, seatgeek=%d)",
+                     len(merged), len(libcal_events), len(durham_events), len(tm_events), len(sg_events))
         except Exception as exc:  # noqa: BLE001 - a failed refresh must not kill the service
             log.exception("Refresh failed: %s", exc)
             _cache["source_status"]["_refresh_error"] = str(exc)

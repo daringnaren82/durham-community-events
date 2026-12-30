@@ -16,3 +16,5 @@ services:
         value: 3.12.0
       - key: TICKETMASTER_API_KEY
         sync: false
+      - key: SEATGEEK_CLIENT_ID
+        sync: false

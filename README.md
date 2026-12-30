@@ -46,6 +46,13 @@ radius 50 km), next 60 days. Get a free key at
 https://developer.ticketmaster.com/ (self-serve, no card) and set
 `TICKETMASTER_API_KEY`. Without it the source is skipped gracefully.
 
+**SeatGeek notes.** One geo search around Durham (lat 43.9, lon −79.0,
+radius 31 mi), next 60 days. Get a free Client ID at
+https://seatgeek.com/account/develop (self-serve, no card; sign up with
+any email) and set `SEATGEEK_CLIENT_ID`. Without it the source is
+skipped gracefully. SeatGeek was added Dec 30, 2026 because the
+Ticketmaster developer signup rejects free email providers.
+
 **Deliberately not used:** Durham Happening (its terms forbid
 republication) and Eventbrite (public search is dead; scraping it is
 off-limits). Meetup's API needs a paid Pro subscription.
@@ -56,7 +63,7 @@ off-limits). Meetup's API needs a paid Pro subscription.
 cd backend
 python3 -m venv .venv
 .venv/bin/pip install -r requirements.txt
-cp .env.example .env   # optional: add TICKETMASTER_API_KEY
+cp .env.example .env   # optional: add TICKETMASTER_API_KEY, SEATGEEK_CLIENT_ID
 .venv/bin/uvicorn app:app --host 0.0.0.0 --port 8000
 ```
 
@@ -133,6 +140,7 @@ held 307 events (152 + 164 − 9 duplicates).
 | Variable | Default | Purpose |
 |---|---|---|
 | `TICKETMASTER_API_KEY` | _(unset)_ | Enables the Ticketmaster source |
+| `SEATGEEK_CLIENT_ID` | _(unset)_ | Enables the SeatGeek source |
 | `LIBCAL_CIDS` | `7833,7835,7837` | Whitby LibCal calendar ids to poll |
 
 ## What the Android app needs next
