@@ -46,12 +46,20 @@ radius 50 km), next 60 days. Get a free key at
 https://developer.ticketmaster.com/ (self-serve, no card) and set
 `TICKETMASTER_API_KEY`. Without it the source is skipped gracefully.
 
-**SeatGeek notes.** One geo search around Durham (lat 43.9, lon −79.0,
-radius 31 mi), next 60 days. Get a free Client ID at
-https://seatgeek.com/account/develop (self-serve, no card; sign up with
-any email) and set `SEATGEEK_CLIENT_ID`. Without it the source is
-skipped gracefully. SeatGeek was added Dec 30, 2026 because the
-Ticketmaster developer signup rejects free email providers.
+**SeatGeek notes.** Indian and Tamil concerts only. One geo search around
+Durham (lat 43.9, lon −79.0, radius 31 mi), next 60 days, plus one `q`
+search per hunt term (bollywood, tamil, bhangra, indian, desi) centred on
+Toronto (40 mi, so the whole GTA is covered); every candidate must match
+an Indian/Tamil word or touring-artist list in its title, performers or
+genres. Get a free Client ID at https://seatgeek.com/account/develop
+(self-serve, no card; sign up with any email) and set
+`SEATGEEK_CLIENT_ID`. Without it the source is skipped gracefully.
+SeatGeek was added Dec 30, 2026 because the Ticketmaster developer
+signup rejects free email providers. Verified Dec 30, 2026: SeatGeek
+lists no Indian/Tamil concert near Toronto right now, so the source
+yields 0 events until one appears — the filter working, not a failure
+(the only `q=desi` hit was the band Desire in Oshawa, correctly
+dropped).
 
 **Deliberately not used:** Durham Happening (its terms forbid
 republication) and Eventbrite (public search is dead; scraping it is
