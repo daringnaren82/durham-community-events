@@ -9,7 +9,9 @@ Android app:
   * ticketmaster    — Ticketmaster Discovery API (needs free API key)
   * seatgeek        — SeatGeek Platform API (needs free Client ID)
 
-Plus a static Hindu festival calendar (37 festivals, 2027) at /api/festivals.
+Plus a static Hindu festival calendar (37 festivals, 2027) at /api/festivals,
+and the app's content listings (seed events, groups, directory) mirrored
+from Models.kt as JSON at /api/seed-events, /api/groups, /api/directory.
 
 Endpoints:
   GET  /                service info
@@ -17,6 +19,9 @@ Endpoints:
   GET  /api/events      merged events (?city=&from=&to=)
   POST /api/refresh     refresh all sources now
   GET  /api/festivals   the 37 Hindu festivals for 2027
+  GET  /api/seed-events the 32 verified seed events
+  GET  /api/groups      the 31 verified joinable groups
+  GET  /api/directory   the 49 verified directory listings
 
 Refresh runs on a 6-hour schedule in the background, on startup, on the
 first /api/events call when the cache is empty, and on POST /api/refresh.
@@ -35,7 +40,7 @@ from zoneinfo import ZoneInfo
 from fastapi import FastAPI, HTTPException, Query
 from fastapi.responses import JSONResponse
 
-from sources import durham, festivals, libcal, seatgeek, ticketmaster
+from sources import durham, festivals, libcal, listings, seatgeek, ticketmaster
 from sources.models import Event, dedupe
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s: %(message)s")
@@ -104,11 +109,19 @@ async def refresh_all() -> dict:
 
 def health_payload() -> dict:
     fest = festivals.load()
+    seed = listings.load_seed_events()
+    groups = listings.load_groups()
+    directory = listings.load_directory()
     return {
         "status": "ok" if _cache["events"] else ("warming_up" if _cache["last_fetched"] is None else "empty"),
         "last_fetched": _cache["last_fetched"],
         "total_events": len(_cache["events"]),
         "festivals": fest["count"],
+        "listings": {
+            "seed_events": seed["count"],
+            "groups": groups["count"],
+            "directory": directory["count"],
+        },
         "sources": _cache["source_status"],
         "refreshing": _cache["refreshing"],
     }
@@ -131,7 +144,9 @@ def root() -> dict:
     return {
         "service": "Durham Community Events",
         "version": "1.0.0",
-        "endpoints": ["/api/health", "/api/events", "/api/festivals", "POST /api/refresh"],
+        "endpoints": ["/api/health", "/api/events", "/api/festivals",
+                      "/api/seed-events", "/api/groups", "/api/directory",
+                      "POST /api/refresh"],
         "refresh_interval_hours": REFRESH_INTERVAL_SECONDS // 3600,
     }
 
@@ -182,3 +197,18 @@ async def refresh_now() -> dict:
 @app.get("/api/festivals")
 def list_festivals() -> dict:
     return festivals.load()
+
+
+@app.get("/api/seed-events")
+def list_seed_events() -> dict:
+    return listings.load_seed_events()
+
+
+@app.get("/api/groups")
+def list_groups() -> dict:
+    return listings.load_groups()
+
+
+@app.get("/api/directory")
+def list_directory() -> dict:
+    return listings.load_directory()
