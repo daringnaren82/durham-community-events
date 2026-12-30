@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Durham Pulse — Events, clubs and businesses in Durham Region</title>
+<meta name="description" content="Durham Pulse: local events, clubs, businesses, festivals and donation drop-offs in Durham Region, Ontario.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Poppins:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #111111; --muted: #666666; --line: #e5e5e5; --bg: #ffffff;
+    --accent: #c62828; --chip: #f2f2f2;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink);
+    font-family: Poppins, system-ui, -apple-system, sans-serif; }
+  .wrap { max-width: 960px; margin: 0 auto; padding: 20px 18px 60px; }
+  header { padding: 18px 0 8px; }
+  .wordmark { font-family: "Archivo Black", sans-serif; font-size: 44px; line-height: 1;
+    letter-spacing: -0.5px; text-shadow: 0 4px 10px rgba(0,0,0,.20); margin: 0; }
+  .copyright { font-family: "Archivo Black", sans-serif; font-size: 11px; color: #777;
+    margin: 6px 0 0; letter-spacing: .4px; }
+  .tagline { color: var(--muted); font-size: 15px; margin: 12px 0 0; }
+  nav.tabs { display: flex; gap: 8px; flex-wrap: wrap; margin: 22px 0 8px;
+    position: sticky; top: 0; background: #fff; padding: 10px 0; z-index: 5; }
+  nav.tabs button { border: 1px solid var(--line); background: #fff; color: var(--ink);
+    font-family: Poppins, sans-serif; font-size: 14px; font-weight: 600;
+    padding: 9px 16px; border-radius: 999px; cursor: pointer; }
+  nav.tabs button.active { background: var(--ink); color: #fff; border-color: var(--ink); }
+  nav.tabs button:disabled { opacity: .45; cursor: default; }
+  .toolbar { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin: 14px 0; }
+  .toolbar input[type="search"] { flex: 1 1 220px; font-family: Poppins, sans-serif;
+    font-size: 15px; padding: 10px 14px; border: 1px solid var(--line); border-radius: 999px; }
+  .chips { display: flex; gap: 6px; flex-wrap: wrap; }
+  .chips button { border: 1px solid var(--line); background: #fff; font-family: Poppins, sans-serif;
+    font-size: 13px; padding: 6px 12px; border-radius: 999px; cursor: pointer; }
+  .chips button.active { background: var(--ink); color: #fff; border-color: var(--ink); }
+  h2.section { font-family: "Space Grotesk", sans-serif; font-size: 20px; font-weight: 700; margin: 26px 0 4px; }
+  .sub { color: var(--muted); font-size: 14px; margin: 0 0 14px; }
+  .cards { display: grid; grid-template-columns: 1fr; gap: 12px; }
+  @media (min-width: 640px) { .cards { grid-template-columns: 1fr 1fr; } }
+  .card { border: 1px solid var(--line); border-radius: 16px; padding: 16px; background: #fff; }
+  .card h3 { font-family: "Space Grotesk", sans-serif; font-size: 18px; margin: 0 0 6px; }
+  .card .meta { color: var(--muted); font-size: 13.5px; margin: 0 0 8px; line-height: 1.5; }
+  .card .desc { font-size: 14px; line-height: 1.55; margin: 0;
+    display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+  .tag { display: inline-block; font-size: 11.5px; font-weight: 600; padding: 3px 9px;
+    border-radius: 999px; background: var(--chip); color: #333; margin: 0 6px 6px 0; }
+  .tag.red { background: #fdecec; color: #c62828; }
+  .tag.green { background: #e8f5e9; color: #2e7d32; }
+  .tag.purple { background: #f3e5f5; color: #6a1b9a; }
+  .tag.pink { background: #fce4ec; color: #c2185b; }
+  .card a.more { display: inline-block; margin-top: 10px; font-size: 14px; font-weight: 600;
+    color: var(--accent); text-decoration: none; }
+  .grouphead { display: flex; justify-content: space-between; align-items: baseline;
+    border-bottom: 1px solid var(--line); padding-bottom: 6px; margin: 26px 0 12px; }
+  .grouphead h3 { font-family: "Space Grotesk", sans-serif; font-size: 18px; margin: 0; }
+  .grouphead span { color: var(--muted); font-size: 13px; }
+  .notice { border: 1px solid var(--line); border-radius: 14px; padding: 16px; margin: 16px 0;
+    background: #fafafa; font-size: 14.5px; line-height: 1.6; }
+  .notice button { font-family: Poppins, sans-serif; font-size: 14px; font-weight: 600;
+    padding: 8px 16px; border-radius: 999px; border: 1px solid var(--ink);
+    background: var(--ink); color: #fff; cursor: pointer; margin-top: 8px; }
+  .needchips { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 8px; }
+  .needchips span { border: 1px solid var(--line); border-radius: 999px; padding: 7px 13px; font-size: 13.5px; }
+  footer { border-top: 1px solid var(--line); margin-top: 44px; padding-top: 16px;
+    color: var(--muted); font-size: 13px; line-height: 1.6; }
+  @media (max-width: 520px) { .wordmark { font-size: 34px; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1 class="wordmark">Durham Pulse</h1>
+    <p class="copyright">&copy; Naren Sudhakar</p>
+    <p class="tagline">Events, clubs, businesses and festivals in Durham Region, Ontario.</p>
+  </header>
+
+  <nav class="tabs" id="tabs" role="tablist"></nav>
+  <div id="content"></div>
+
+  <footer>
+    Data updates live from the Durham Community Events feed. Listings are
+    verified community listings; event times can change — check the
+    organizer's page before you go.<br>
+    &copy; Naren Sudhakar &middot; Durham Pulse
+  </footer>
+</div>
+
+<script>
+"use strict";
+var API = "https://durham-community-events.onrender.com";
+var TABS = ["Events", "Directory", "Clubs", "Festivals", "Giving", "Buy/Sell"];
+var state = { tab: "Events", city: "All", query: "", loaded: false, error: "" };
+var data = { live: [], seed: [], directory: [], groups: [], festivals: [] };
+
+var CITIES = ["All", "Whitby", "Ajax", "Pickering", "Oshawa", "Clarington", "GTA"];
+var GTA = ["Toronto", "Scarborough", "Markham", "Mississauga", "Brampton", "Vaughan"];
+
+// Same live-event filter as the Android app: only education, children and
+// seniors content. Everything else (crafts, book clubs, general adults) is dropped.
+var FAMILY_CATS = ["early literacy", "learning", "storytime", "children", "family",
+  "teens", "drop-in program", "children's book club", "family art lab", "preschool crafternoon"];
+var EDU_CATS = ["reading challenge", "steam", "french programs", "guest speaker", "entertainer"];
+var SENIOR_KEYS = ["senior", "55+", "older adult", "power of attorney",
+  "will and testament", "estate planning", "retirement"];
+function liveCategory(ev) {
+  var t = (ev.title || "").toLowerCase();
+  if (SENIOR_KEYS.some(function (k) { return t.indexOf(k) !== -1; })) return "seniors";
+  var c = (ev.category || "").toLowerCase();
+  if (FAMILY_CATS.some(function (k) { return c.indexOf(k) !== -1; })) return "family";
+  if (EDU_CATS.some(function (k) { return c.indexOf(k) !== -1; })) return "education";
+  if (!ev.category && /panto|lights|family nye|family day/i.test(ev.title || "")) return "family";
+  return null;
+}
+
+function esc(s) {
+  return String(s == null ? "" : s).replace(/[&<>"']/g, function (m) {
+    return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m];
+  });
+}
+function fmtDate(d) {
+  return d.toLocaleDateString("en-CA", { weekday: "short", month: "short", day: "numeric" });
+}
+function fmtTime(d) {
+  return d.toLocaleTimeString("en-CA", { hour: "numeric", minute: "2-digit" });
+}
+function parseSeedDate(s) {
+  // "Sat, Jan 9 · 11am–4pm" -> Date(2027, 0, 9); null when unparseable.
+  var m = /([A-Za-z]{3}) (\d{1,2})/.exec(s || "");
+  if (!m) return null;
+  var months = { Jan: 0, Feb: 1, Mar: 2, Apr: 3, May: 4, Jun: 5,
+    Jul: 6, Aug: 7, Sep: 8, Oct: 9, Nov: 10, Dec: 11 };
+  if (!(m[1] in months)) return null;
+  return new Date(2027, months[m[1]], parseInt(m[2], 10));
+}
+function cityMatch(city) {
+  if (state.city === "All") return true;
+  if (state.city === "GTA") return GTA.indexOf(city || "") !== -1;
+  return (city || "") === state.city;
+}
+function fetchJSON(path, timeoutMs) {
+  return Promise.race([
+    fetch(API + path).then(function (r) {
+      if (!r.ok) throw new Error("HTTP " + r.status);
+      return r.json();
+    }),
+    new Promise(function (_, rej) {
+      setTimeout(function () { rej(new Error("timeout")); }, timeoutMs || 90000);
+    })
+  ]);
+}
+function loadAll() {
+  state.error = "";
+  render();
+  var jobs = [
+    fetchJSON("/api/events").then(function (d) { data.live = d.events || []; }).catch(function () { data.live = []; }),
+    fetchJSON("/api/seed-events").then(function (d) { data.seed = d.seed_events || []; }).catch(function () { data.seed = []; }),
+    fetchJSON("/api/directory").then(function (d) { data.directory = d.directory || []; }).catch(function () { data.directory = []; }),
+    fetchJSON("/api/groups").then(function (d) { data.groups = d.groups || []; }).catch(function () { data.groups = []; }),
+    fetchJSON("/api/festivals").then(function (d) { data.festivals = d.festivals || []; }).catch(function () { data.festivals = []; })
+  ];
+  Promise.all(jobs).then(function () {
+    state.loaded = true;
+    render();
+  }).catch(function () {
+    state.error = "The events feed could not be reached. It may be waking up — try again in a few seconds.";
+    render();
+  });
+}
+
+function mergedEvents() {
+  var now = new Date();
+  var out = [];
+  var seen = {};
+  data.seed.forEach(function (e) {
+    var key = (e.title || "").toLowerCase();
+    if (seen[key]) return;
+    seen[key] = true;
+    var d = parseSeedDate(e.date);
+    if (d && d < now) return;
+    out.push({ title: e.title, dateText: e.date, sort: d || new Date(8640000000000000),
+      city: e.city, venue: e.venue || "", category: e.category || "",
+      url: e.url || "", price: e.price || "", source: "seed" });
+  });
+  data.live.forEach(function (e) {
+    var key = (e.title || "").toLowerCase();
+    if (seen[key]) return;
+    var cat = liveCategory(e);
+    if (!cat) return;
+    var start = e.start ? new Date(e.start) : null;
+    if (start && start < now) return;
+    seen[key] = true;
+    out.push({ title: e.title, dateText: start ? fmtDate(start) + " · " + fmtTime(start) : "",
+      sort: start || new Date(8640000000000000), city: e.city || "", venue: e.venue || "",
+      category: cat, url: e.url || "", price: "",
+      desc: e.description || "", source: "live" });
+  });
+  out.sort(function (a, b) { return a.sort - b.sort; });
+  return out.filter(function (e) {
+    if (!cityMatch(e.city)) return false;
+    if (state.query) {
+      var q = state.query.toLowerCase();
+      var hay = ((e.title || "") + " " + (e.venue || "") + " " + (e.city || "")).toLowerCase();
+      if (hay.indexOf(q) === -1) return false;
+    }
+    return true;
+  });
+}
+
+function renderTabs() {
+  var nav = document.getElementById("tabs");
+  nav.innerHTML = TABS.map(function (t) {
+    var dis = (t === "Buy/Sell") ? " disabled" : "";
+    var act = (t === state.tab) ? " active" : "";
+    return '<button role="tab" data-tab="' + t + '" class="' + act.trim() + '"' + dis + ">" + t + "</button>";
+  }).join("");
+  nav.querySelectorAll("button[data-tab]").forEach(function (b) {
+    b.addEventListener("click", function () { state.tab = b.getAttribute("data-tab"); render(); });
+  });
+}
+function eventCard(e) {
+  var tagCls = e.category === "family" ? "green" : e.category === "seniors" ? "purple"
+    : e.category === "education" ? "pink" : "";
+  var tag = e.category ? '<span class="tag ' + tagCls + '">' + esc(e.category) + "</span>" : "";
+  var meta = [e.dateText, e.city, e.venue].filter(Boolean).join(" · ");
+  var desc = e.desc ? '<p class="desc">' + esc(e.desc) + "</p>" : "";
+  var price = e.price ? '<p class="meta">' + esc(e.price) + "</p>" : "";
+  var link = e.url ? '<a class="more" href="' + esc(e.url) + '" target="_blank" rel="noopener">Details &rarr;</a>' : "";
+  return '<div class="card"><h3>' + esc(e.title) + "</h3>" + tag +
+    '<p class="meta">' + esc(meta) + "</p>" + desc + price + link + "</div>";
+}
+function renderEvents(el) {
+  var html = '<div class="toolbar">' +
+    '<input type="search" id="q" placeholder="Search events…" value="' + esc(state.query) + '">' +
+    '<div class="chips">' + CITIES.map(function (c) {
+      return '<button data-city="' + c + '" class="' + (state.city === c ? "active" : "") + '">' + c + "</button>";
+    }).join("") + "</div></div>";
+  if (!state.loaded) {
+    html += '<div class="notice">Starting the events feed — the first load can take about 30 seconds if it has been idle.</div>';
+  } else if (state.error) {
+    html += '<div class="notice">' + esc(state.error) +
+      '<br><button onclick="loadAll()">Try again</button></div>';
+  }
+  var events = mergedEvents();
+  html += '<h2 class="section">Upcoming events</h2>' +
+    '<p class="sub">' + events.length + ' events &middot; library, school and family events across Durham Region.</p>';
+  html += events.length
+    ? '<div class="cards">' + events.map(eventCard).join("") + "</div>"
+    : (state.loaded ? '<div class="notice">No events match that search or city.</div>' : "");
+  el.innerHTML = html;
+  var q = document.getElementById("q");
+  if (q) q.addEventListener("input", function () { state.query = q.value; renderEvents(document.getElementById("content")); wireChips(); });
+  wireChips();
+  function wireChips() {
+    document.querySelectorAll("[data-city]").forEach(function (b) {
+      b.addEventListener("click", function () { state.city = b.getAttribute("data-city"); render(); });
+    });
+  }
+}
+function groupBy(items, keyFn) {
+  var groups = {};
+  items.forEach(function (it) {
+    var k = keyFn(it);
+    (groups[k] = groups[k] || []).push(it);
+  });
+  return groups;
+}
+function renderDirectory(el) {
+  var order = ["Restaurant", "Bakery", "Grocery", "Temple"];
+  var labels = { Restaurant: "Restaurants & Takeout", Bakery: "Bakeries & Sweets",
+    Grocery: "Grocery & Markets", Temple: "Temples & Cultural Centres" };
+  var groups = groupBy(data.directory, function (d) { return (d.category || "").split("·")[0].trim(); });
+  var keys = Object.keys(groups).sort(function (a, b) {
+    var ia = order.indexOf(a), ib = order.indexOf(b);
+    return (ia === -1 ? 99 : ia) - (ib === -1 ? 99 : ib) || a.localeCompare(b);
+  });
+  var html = '<h2 class="section">Durham Business Directory</h2>' +
+    '<p class="sub">' + data.directory.length + ' listings &middot; restaurants, groceries and temples.</p>';
+  keys.forEach(function (k) {
+    var items = groups[k];
+    html += '<div class="grouphead"><h3>' + esc(labels[k] || k) + "</h3><span>" + items.length + " listings</span></div>" +
+      '<div class="cards">' + items.map(function (d) {
+        var meta = [d.city, d.address].filter(Boolean).join(" · ");
+        var link = d.url ? '<a class="more" href="' + esc(d.url) + '" target="_blank" rel="noopener">Visit site &rarr;</a>' : "";
+        return '<div class="card"><h3>' + esc(d.name) + '</h3><p class="meta">' + esc(meta) + "</p>" + link + "</div>";
+      }).join("") + "</div>";
+  });
+  el.innerHTML = html || '<div class="notice">Directory is loading…</div>';
+}
+function renderClubs(el) {
+  var order = ["Sports", "Fitness", "Seniors", "Job Fairs", "Education", "Durham Connects"];
+  var groups = groupBy(data.groups, function (g) { return g.category || "Other"; });
+  var keys = Object.keys(groups).sort(function (a, b) {
+    var ia = order.indexOf(a), ib = order.indexOf(b);
+    return (ia === -1 ? 99 : ia) - (ib === -1 ? 99 : ib) || a.localeCompare(b);
+  });
+  var html = '<h2 class="section">Find your interests</h2>' +
+    '<p class="sub">' + data.groups.length + ' clubs &middot; verified real groups you can join.</p>';
+  keys.forEach(function (k) {
+    var items = groups[k];
+    html += '<div class="grouphead"><h3>' + esc(k) + "</h3><span>" + items.length + " clubs</span></div>" +
+      '<div class="cards">' + items.map(function (g) {
+        var tag = g.platform ? '<span class="tag">' + esc(g.platform) + "</span>" : "";
+        var link = g.url ? '<a class="more" href="' + esc(g.url) + '" target="_blank" rel="noopener">Join &rarr;</a>' : "";
+        return '<div class="card"><h3>' + esc(g.name) + "</h3>" + tag +
+          '<p class="meta">' + esc(g.detail || "") + "</p>" + link + "</div>";
+      }).join("") + "</div>";
+  });
+  el.innerHTML = html || '<div class="notice">Clubs are loading…</div>';
+}
+function renderFestivals(el) {
+  var items = data.festivals.slice().sort(function (a, b) {
+    return new Date(a.date) - new Date(b.date);
+  });
+  var html = '<h2 class="section">Festivals</h2>' +
+    '<p class="sub">' + items.length + ' festivals &middot; common festivals for everyone in Durham.</p><div class="cards">' +
+    items.map(function (f) {
+      var d = new Date(f.date + "T12:00:00");
+      return '<div class="card"><h3>' + esc(f.name) + '</h3><p class="meta">' +
+        esc(isNaN(d) ? f.date : fmtDate(d)) + "</p></div>";
+    }).join("") + "</div>";
+  el.innerHTML = html;
+}
+var DROPOFFS = [
+  { name: "The Market Food Bank", addr: "Iroquois Park Sports Centre, 500 Victoria St W, Whitby",
+    hours: "During facility hours",
+    url: "https://www.whitby.ca/news/posts/market-style-food-bank-at-iroquois-park-sports-centre-expands-operations/" },
+  { name: "Feed the Need Warehouse", addr: "371A Marwood Dr, Oshawa",
+    hours: "Mon–Thu · 8:30am–4:30pm",
+    url: "https://www.pickering.ca/news/posts/durham-region-municipalities-come-together-to-support-hunger-action-month/" }
+];
+var MOST_NEEDED = ["Canned tuna, chicken or salmon", "Canned soup, stew & chili",
+  "Peanut butter", "Pasta & pasta sauce", "Rice", "Cereal & oatmeal",
+  "Baby food & formula", "Toiletries"];
+function renderGiving(el) {
+  el.innerHTML = '<h2 class="section">Most needed</h2>' +
+    '<p class="sub">Feed the Need in Durham&rsquo;s wish list &middot; only unopened, non-expired, non-perishable items.</p>' +
+    '<div class="needchips">' + MOST_NEEDED.map(function (n) { return "<span>" + esc(n) + "</span>"; }).join("") + "</div>" +
+    '<h2 class="section">Drop it off</h2>' +
+    '<p class="sub">Verified drop-off points.</p><div class="cards">' +
+    DROPOFFS.map(function (d) {
+      return '<div class="card"><h3>' + esc(d.name) + '</h3><p class="meta">' +
+        esc(d.addr) + "<br>" + esc(d.hours) + '</p><a class="more" href="' + esc(d.url) +
+        '" target="_blank" rel="noopener">More info &rarr;</a></div>';
+    }).join("") + "</div>";
+}
+function renderBuySell(el) {
+  el.innerHTML = '<h2 class="section">Buy / Sell</h2>' +
+    '<div class="notice"><strong>Coming soon in Version 2.</strong><br>' +
+    'Buy and sell with neighbours in Durham Region. The Events, Directory, Clubs, Festivals and Giving sections are live now.</div>';
+}
+function render() {
+  renderTabs();
+  var el = document.getElementById("content");
+  if (state.tab === "Events") renderEvents(el);
+  else if (state.tab === "Directory") renderDirectory(el);
+  else if (state.tab === "Clubs") renderClubs(el);
+  else if (state.tab === "Festivals") renderFestivals(el);
+  else if (state.tab === "Giving") renderGiving(el);
+  else renderBuySell(el);
+}
+render();
+loadAll();
+</script>
+</body>
+</html>
