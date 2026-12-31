@@ -3,7 +3,7 @@
 A small Python/FastAPI service that merges **real, live events for Durham
 Region** (Whitby, Ajax, Pickering, Oshawa, Clarington) from public sources
 into one JSON feed the Android app can consume. It also serves the static
-Hindu festival calendar (37 festivals, 2027).
+Festival calendar (42 festivals, 2027).
 
 No events are invented anywhere in this service. Every event comes from a
 live source fetch; if a source yields nothing, the service reports that
@@ -16,7 +16,7 @@ instead of making data up.
 | **Whitby Public Library (LibCal RSS)** | 3 RSS feeds, keyless | ✅ Working — 152 events per refresh |
 | **Region of Durham calendar** | Month HTML, keyless | ✅ Working — 164 events (current month only) |
 | **Ticketmaster Discovery API** | Free key, 5,000 calls/day | ⏸️ Skipped — no API key set yet |
-| **Hindu festivals 2027** | Static file, mirrored from the app | ✅ 37 festivals |
+| **Festivals 2027** | Static file, mirrored from the app | ✅ 42 festivals |
 
 Details and quirks of each source are documented at the top of its module
 in `sources/` — read those before changing a feed URL.
@@ -134,7 +134,7 @@ Event schema (one shape for every source):
 .venv/bin/python -m sources.libcal       # expect: LibCal: 152 events
 .venv/bin/python -m sources.durham       # expect: Durham calendar: ~164 events (current month)
 .venv/bin/python -m sources.ticketmaster # expect: skipped_no_key (or events, with a key)
-.venv/bin/python -m sources.festivals    # expect: Festivals: 37
+.venv/bin/python -m sources.festivals    # expect: Festivals: 42
 ```
 
 `sample-events.json` in this folder is a real `/api/events` response
