@@ -461,7 +461,7 @@ function renderDirectory(el) {
 }
 function renderDirectoryGrid(el) {
   var groups = groupBy(data.directory, function (d) { return (d.category || "").split("·")[0].trim(); });
-  var html = '<h2 class="section">Durham Business Directory</h2>' +
+  var html = '<h2 class="section">Durham Directory</h2>' +
     '<p class="sub">' + data.directory.length + ' listings &middot; restaurants, groceries and temples.</p>' +
     '<div class="catgrid">' +
     DIR_CATS.map(function (c) {
