@@ -122,6 +122,31 @@ var state = { tab: "Events", city: "All", query: "", loaded: false, error: "",
   eventCat: null, dirCat: null, clubCat: null };
 var data = { live: [], seed: [], directory: [], groups: [], festivals: [] };
 
+// Browser back button support: the current view lives in the URL hash
+// (#events/family, #directory/Restaurant, #clubs/Fitness, ...), so the
+// browser's back button returns to the category grid instead of leaving
+// the site. Navigation below sets the hash; the hashchange handler below
+// re-reads it and re-renders.
+function readHash() {
+  var parts = (location.hash || "").replace(/^#/, "").split("/");
+  var tab = (parts[0] || "events").toLowerCase();
+  var known = { events: "Events", directory: "Directory", clubs: "Clubs",
+    festivals: "Festivals", giving: "Giving" };
+  state.tab = known[tab] || "Events";
+  state.eventCat = null; state.dirCat = null; state.clubCat = null;
+  var cat = parts[1] ? decodeURIComponent(parts[1]) : "";
+  if (cat) {
+    if (state.tab === "Events") state.eventCat = cat;
+    else if (state.tab === "Directory") state.dirCat = cat;
+    else if (state.tab === "Clubs") state.clubCat = cat;
+  }
+}
+function go(h) {
+  if (location.hash === h) { readHash(); render(); return; }
+  location.hash = h; // hashchange handler re-reads state and renders
+}
+window.addEventListener("hashchange", function () { readHash(); render(); });
+
 var CITIES = ["All", "Whitby", "Ajax", "Pickering", "Oshawa", "Clarington", "GTA"];
 var GTA = ["Toronto", "Scarborough", "Markham", "Mississauga", "Brampton", "Vaughan"];
 
@@ -296,9 +321,7 @@ function renderTabs() {
   }).join("");
   nav.querySelectorAll("button[data-tab]").forEach(function (b) {
     b.addEventListener("click", function () {
-      state.tab = b.getAttribute("data-tab");
-      state.eventCat = null; state.dirCat = null; state.clubCat = null;
-      render();
+      go("#" + b.getAttribute("data-tab").toLowerCase());
     });
   });
 }
@@ -331,11 +354,7 @@ function backLinkHTML(kind) {
 function wireBackLinks(el) {
   el.querySelectorAll("[data-back]").forEach(function (b) {
     b.addEventListener("click", function () {
-      var kind = b.getAttribute("data-back");
-      if (kind === "events") state.eventCat = null;
-      else if (kind === "directory") state.dirCat = null;
-      else if (kind === "clubs") state.clubCat = null;
-      render();
+      go("#" + b.getAttribute("data-back"));
     });
   });
 }
@@ -383,8 +402,7 @@ function renderEventsGrid(el) {
   el.innerHTML = html;
   el.querySelectorAll("[data-eventcat]").forEach(function (card) {
     card.addEventListener("click", function () {
-      state.eventCat = card.getAttribute("data-eventcat");
-      render();
+      go("#events/" + encodeURIComponent(card.getAttribute("data-eventcat")));
     });
   });
 }
@@ -449,8 +467,7 @@ function renderDirectoryGrid(el) {
   el.innerHTML = html;
   el.querySelectorAll("[data-dircat]").forEach(function (card) {
     card.addEventListener("click", function () {
-      state.dirCat = card.getAttribute("data-dircat");
-      render();
+      go("#directory/" + encodeURIComponent(card.getAttribute("data-dircat")));
     });
   });
 }
@@ -489,8 +506,7 @@ function renderClubsGrid(el) {
   el.innerHTML = html;
   el.querySelectorAll("[data-clubcat]").forEach(function (card) {
     card.addEventListener("click", function () {
-      state.clubCat = card.getAttribute("data-clubcat");
-      render();
+      go("#clubs/" + encodeURIComponent(card.getAttribute("data-clubcat")));
     });
   });
 }
@@ -578,6 +594,7 @@ function render() {
   else if (state.tab === "Giving") renderGiving(el);
   else renderBuySell(el);
 }
+readHash();
 render();
 loadAll();
 </script>
