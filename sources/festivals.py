@@ -1,12 +1,14 @@
-"""Static Hindu festival calendar (2027).
+"""Static festival calendar (2027).
 
-The 37 festivals live in ``data/festivals.json``, mirrored from the Android
-app's Festivals tab (Models.kt) so the backend and the app agree. Dates were
-verified Dec 30, 2026 against the published Hindu calendar (vedicdrishti.in,
+The 42 festivals live in ``data/festivals.json``, mirrored from the Android
+app's Festivals tab (Models.kt) so the backend and the app agree. Hindu dates
+were verified Dec 30, 2026 against the published Hindu calendar (vedicdrishti.in,
 New Delhi reckoning; Onam / Karva Chauth / Varalakshmi Vratam cross-checked
 on rekhai.in, jatakam.net, pujadeep.com). Pongal is Jan 14 — the Toronto /
-North America observance (Delhi lists Jan 15). A few dates can shift by a
-day by region or tradition; local temples are the final word.
+North America observance (Delhi lists Jan 15). Ramadan and the two Eids are
+the expected Umm al-Qura dates, verified Dec 30, 2026; local moon sighting
+can shift them by a day. A few dates can shift by a day by region or
+tradition; local temples and mosques are the final word.
 """
 
 from __future__ import annotations
