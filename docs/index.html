@@ -68,6 +68,31 @@
   footer { border-top: 1px solid var(--line); margin-top: 44px; padding-top: 16px;
     color: var(--muted); font-size: 13px; line-height: 1.6; }
   @media (max-width: 520px) { .wordmark { font-size: 34px; } }
+  /* Category cards — same look as the app's ImageCategoryCard */
+  .catgrid { display: grid; grid-template-columns: 1fr; gap: 12px; margin-top: 14px; }
+  @media (min-width: 640px) { .catgrid { grid-template-columns: 1fr 1fr; } }
+  .catcard { position: relative; height: 148px; border-radius: 24px; overflow: hidden;
+    cursor: pointer; background-size: cover; background-position: center; }
+  .catcard::after { content: ""; position: absolute; inset: 0;
+    background: linear-gradient(to bottom, rgba(0,0,0,.05), rgba(0,0,0,.78)); }
+  .catcard .catbadge { position: absolute; top: 12px; right: 12px; z-index: 2; color: #fff;
+    font-weight: 700; font-size: 13px; padding: 4px 10px; border-radius: 12px; }
+  .catcard .cattext { position: absolute; left: 16px; right: 16px; bottom: 16px; z-index: 2; color: #fff; }
+  .catcard .catname { font-family: "Space Grotesk", sans-serif; font-size: 20px; font-weight: 700; line-height: 1.2; }
+  .catcard .cattag { font-size: 14px; color: rgba(255,255,255,.88); margin-top: 2px; }
+  .catcard.all { background: #111111; }
+  .catcard.locked { cursor: default; }
+  .catcard.locked .catbadge { background: #555555; }
+  .banner { position: relative; height: 180px; border-radius: 24px; overflow: hidden;
+    background-size: cover; background-position: center; margin: 14px 0; }
+  .banner::after { content: ""; position: absolute; inset: 0;
+    background: linear-gradient(to bottom, rgba(0,0,0,.05), rgba(0,0,0,.78)); }
+  .banner .cattext { position: absolute; left: 16px; right: 16px; bottom: 16px; z-index: 2; color: #fff; }
+  .banner .catname { font-family: "Space Grotesk", sans-serif; font-size: 22px; font-weight: 700; line-height: 1.2; }
+  .banner .cattag { font-size: 14px; color: rgba(255,255,255,.88); margin-top: 2px; }
+  .backlink { display: inline-block; font-family: Poppins, sans-serif; font-size: 14px;
+    font-weight: 600; color: var(--accent); background: none; border: none; padding: 0;
+    cursor: pointer; margin: 12px 0 0; }
 </style>
 </head>
 <body>
@@ -93,11 +118,45 @@
 "use strict";
 var API = "https://durham-community-events.onrender.com";
 var TABS = ["Events", "Directory", "Clubs", "Festivals", "Giving", "Buy/Sell"];
-var state = { tab: "Events", city: "All", query: "", loaded: false, error: "" };
+var state = { tab: "Events", city: "All", query: "", loaded: false, error: "",
+  eventCat: null, dirCat: null, clubCat: null };
 var data = { live: [], seed: [], directory: [], groups: [], festivals: [] };
 
 var CITIES = ["All", "Whitby", "Ajax", "Pickering", "Oshawa", "Clarington", "GTA"];
 var GTA = ["Toronto", "Scarborough", "Markham", "Mississauga", "Brampton", "Vaughan"];
+
+// Category model — exactly as in the Android app (Models.kt).
+var EVENT_CATS = [
+  { id: "sports", name: "Sports & Fitness", tag: "Leagues, pick-up games, swim & turf", color: "2E7D32", img: "cat_sports.jpg" },
+  { id: "seniors", name: "Seniors 55+", tag: "Socials, dances, walks & clubs", color: "6A1B9A", img: "cat_seniors.jpg" },
+  { id: "jobs", name: "Job Fairs & Careers", tag: "Hiring events & newcomer job help", color: "1565C0", img: "cat_jobs.jpg" },
+  { id: "education", name: "Education & Learning", tag: "Lectures, workshops & courses", color: "00838F", img: "cat_education.jpg" },
+  { id: "family", name: "Family & Kids", tag: "Storytimes, bingo & family days", color: "EF6C00", img: "cat_family.jpg" },
+  { id: "food", name: "Food & Markets", tag: "Festivals, markets & food trucks", color: "C62828", img: "cat_food.jpg" },
+  { id: "arts", name: "Arts & Culture", tag: "Performances, exhibitions & heritage", color: "AD1457", img: "cat_arts.jpg" },
+  { id: "health", name: "Health & Wellness", tag: "Walks, clinics & wellbeing", color: "558B2F", img: "cat_health.jpg" },
+  { id: "business", name: "Business & Networking", tag: "Networking & small business", color: "37474F", img: "cat_business.jpg" },
+  { id: "volunteering", name: "Volunteering", tag: "Give time, meet people", color: "795548", img: "cat_volunteering.jpg" },
+  { id: "bollywood", name: "Bollywood Nights", tag: "DJ nights & dance floors", color: "D81B60", img: "cat_bollywood.jpg" },
+  { id: "karaoke", name: "Tamil / Indian Karaoke", tag: "Sing-along nights", color: "7B1FA2", img: "cat_karaoke.jpg" },
+  { id: "disco", name: "Tamil Disco", tag: "Tamil hits, dance floor", color: "00ACC1", img: "cat_disco.jpg" },
+  { id: "library", name: "Library Events · Durham", tag: "Library programs across Durham", color: "283593", img: "cat_library.jpg" },
+  { id: "concerts", name: "Tamil & Indian Concerts", tag: "Live Tamil & Bollywood concerts", color: "FF8F00", img: "cat_bollywood.jpg" }
+];
+var GROUP_CATS = [
+  { id: "Sports", name: "Sports", color: "2E7D32", img: "cat_sports.jpg" },
+  { id: "Fitness", name: "Fitness", color: "C62828", img: "cat_fitness.jpg" },
+  { id: "Seniors", name: "Seniors", color: "6A1B9A", img: "cat_seniors.jpg" },
+  { id: "Job Fairs", name: "Job Fairs", color: "1565C0", img: "cat_jobs.jpg" },
+  { id: "Education", name: "Education", color: "00838F", img: "cat_education.jpg" },
+  { id: "Durham Connects", name: "Durham Connects", color: "E65100", img: "cat_durham.jpg" }
+];
+var DIR_CATS = [
+  { key: "Restaurant", name: "Restaurants & Takeout", tag: "Local South Asian dining & takeout", color: "C62828", img: "cat_restaurant.jpg" },
+  { key: "Bakery", name: "Bakeries & Sweets", tag: "Traditional sweets, pastries & snacks", color: "AD1457", img: "cat_bakery.jpg" },
+  { key: "Grocery", name: "Grocery & Markets", tag: "South Asian supermarkets & essentials", color: "2E7D32", img: "cat_food.jpg" },
+  { key: "Temple", name: "Temples & Cultural Centres", tag: "Places of worship & community centres", color: "6A1B9A", img: "cat_arts.jpg" }
+];
 
 // Same live-event filter as the Android app: only education, children and
 // seniors content. Everything else (crafts, book clubs, general adults) is dropped.
@@ -171,7 +230,9 @@ function loadAll() {
   });
 }
 
-function mergedEvents() {
+// Merged list: seed + live, deduped by lowercase title, future-only, sorted by date.
+// No search/city filtering here — counts on the category cards come from this list.
+function mergedAll() {
   var now = new Date();
   var out = [];
   var seen = {};
@@ -199,7 +260,10 @@ function mergedEvents() {
       desc: e.description || "", source: "live" });
   });
   out.sort(function (a, b) { return a.sort - b.sort; });
-  return out.filter(function (e) {
+  return out;
+}
+function applyViewFilter(list) {
+  return list.filter(function (e) {
     if (!cityMatch(e.city)) return false;
     if (state.query) {
       var q = state.query.toLowerCase();
@@ -208,6 +272,19 @@ function mergedEvents() {
     }
     return true;
   });
+}
+function mergedEvents() {
+  return applyViewFilter(mergedAll());
+}
+function eventsInCategory(catId) {
+  return applyViewFilter(mergedAll().filter(function (e) { return e.category === catId; }));
+}
+function categoryCounts() {
+  var counts = {};
+  mergedAll().forEach(function (e) {
+    counts[e.category] = (counts[e.category] || 0) + 1;
+  });
+  return counts;
 }
 
 function renderTabs() {
@@ -218,7 +295,11 @@ function renderTabs() {
     return '<button role="tab" data-tab="' + t + '" class="' + act.trim() + '"' + dis + ">" + t + "</button>";
   }).join("");
   nav.querySelectorAll("button[data-tab]").forEach(function (b) {
-    b.addEventListener("click", function () { state.tab = b.getAttribute("data-tab"); render(); });
+    b.addEventListener("click", function () {
+      state.tab = b.getAttribute("data-tab");
+      state.eventCat = null; state.dirCat = null; state.clubCat = null;
+      render();
+    });
   });
 }
 function eventCard(e) {
@@ -232,33 +313,113 @@ function eventCard(e) {
   return '<div class="card"><h3>' + esc(e.title) + "</h3>" + tag +
     '<p class="meta">' + esc(meta) + "</p>" + desc + price + link + "</div>";
 }
-function renderEvents(el) {
-  var html = '<div class="toolbar">' +
+function catCardHTML(img, name, tag, badge, badgeColor, extraCls, attr) {
+  var style = img ? ' style="background-image:url(\'images/' + img + '\')"' : "";
+  return '<div class="catcard ' + (extraCls || "") + '"' + style + " " + (attr || "") + ">" +
+    '<span class="catbadge" style="background:#' + badgeColor + '">' + esc(badge) + "</span>" +
+    '<div class="cattext"><div class="catname">' + esc(name) + '</div>' +
+    '<div class="cattag">' + esc(tag) + "</div></div></div>";
+}
+function bannerHTML(img, name, tag) {
+  return '<div class="banner" style="background-image:url(\'images/' + img + '\')">' +
+    '<div class="cattext"><div class="catname">' + esc(name) + '</div>' +
+    '<div class="cattag">' + esc(tag) + "</div></div></div>";
+}
+function backLinkHTML(kind) {
+  return '<button class="backlink" data-back="' + kind + '">&larr; All categories</button>';
+}
+function wireBackLinks(el) {
+  el.querySelectorAll("[data-back]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      var kind = b.getAttribute("data-back");
+      if (kind === "events") state.eventCat = null;
+      else if (kind === "directory") state.dirCat = null;
+      else if (kind === "clubs") state.clubCat = null;
+      render();
+    });
+  });
+}
+function toolbarHTML() {
+  return '<div class="toolbar">' +
     '<input type="search" id="q" placeholder="Search events…" value="' + esc(state.query) + '">' +
     '<div class="chips">' + CITIES.map(function (c) {
       return '<button data-city="' + c + '" class="' + (state.city === c ? "active" : "") + '">' + c + "</button>";
     }).join("") + "</div></div>";
+}
+function wireToolbar(el) {
+  var q = document.getElementById("q");
+  if (q) q.addEventListener("input", function () {
+    state.query = q.value;
+    render();
+    var q2 = document.getElementById("q");
+    if (q2) { q2.focus(); var len = q2.value.length; q2.setSelectionRange(len, len); }
+  });
+  el.querySelectorAll("[data-city]").forEach(function (b) {
+    b.addEventListener("click", function () { state.city = b.getAttribute("data-city"); render(); });
+  });
+}
+function renderEvents(el) {
+  if (state.eventCat === null) { renderEventsGrid(el); return; }
+  renderEventsList(el);
+}
+function renderEventsGrid(el) {
+  var counts = categoryCounts();
+  var total = mergedAll().length;
+  var html = '<h2 class="section">Events</h2>' +
+    '<p class="sub">Pick a category, or see everything in date order.</p>';
   if (!state.loaded) {
     html += '<div class="notice">Starting the events feed — the first load can take about 30 seconds if it has been idle.</div>';
   } else if (state.error) {
     html += '<div class="notice">' + esc(state.error) +
       '<br><button onclick="loadAll()">Try again</button></div>';
   }
-  var events = mergedEvents();
-  html += '<h2 class="section">Upcoming events</h2>' +
-    '<p class="sub">' + events.length + ' events &middot; library, school and family events across Durham Region.</p>';
-  html += events.length
-    ? '<div class="cards">' + events.map(eventCard).join("") + "</div>"
-    : (state.loaded ? '<div class="notice">No events match that search or city.</div>' : "");
+  html += '<div class="catgrid">' +
+    catCardHTML(null, "All events", "Every upcoming event, in date order",
+      total + " events", "C62828", "all", 'data-eventcat="all"') +
+    EVENT_CATS.map(function (c) {
+      return catCardHTML(c.img, c.name, c.tag, (counts[c.id] || 0) + " events",
+        c.color, "", 'data-eventcat="' + c.id + '"');
+    }).join("") + "</div>";
   el.innerHTML = html;
-  var q = document.getElementById("q");
-  if (q) q.addEventListener("input", function () { state.query = q.value; renderEvents(document.getElementById("content")); wireChips(); });
-  wireChips();
-  function wireChips() {
-    document.querySelectorAll("[data-city]").forEach(function (b) {
-      b.addEventListener("click", function () { state.city = b.getAttribute("data-city"); render(); });
+  el.querySelectorAll("[data-eventcat]").forEach(function (card) {
+    card.addEventListener("click", function () {
+      state.eventCat = card.getAttribute("data-eventcat");
+      render();
     });
+  });
+}
+function renderEventsList(el) {
+  var isAll = state.eventCat === "all";
+  var cat = null;
+  if (!isAll) {
+    EVENT_CATS.forEach(function (c) { if (c.id === state.eventCat) cat = c; });
   }
+  var html = backLinkHTML("events");
+  if (cat) html += bannerHTML(cat.img, cat.name, cat.tag);
+  html += toolbarHTML();
+  if (!state.loaded) {
+    html += '<div class="notice">Starting the events feed — the first load can take about 30 seconds if it has been idle.</div>';
+  } else if (state.error) {
+    html += '<div class="notice">' + esc(state.error) +
+      '<br><button onclick="loadAll()">Try again</button></div>';
+  }
+  var events = isAll ? mergedEvents() : eventsInCategory(state.eventCat);
+  var heading = isAll ? "All events" : (cat ? cat.name : "Events");
+  var sub = isAll
+    ? events.length + " events · library, school and family events across Durham Region."
+    : events.length + " upcoming events in this category.";
+  html += '<h2 class="section">' + esc(heading) + "</h2>" +
+    '<p class="sub">' + sub + "</p>";
+  if (events.length) {
+    html += '<div class="cards">' + events.map(eventCard).join("") + "</div>";
+  } else if (state.loaded) {
+    html += '<div class="notice">' + (cat
+      ? "No upcoming events in this category yet."
+      : "No events match that search or city.") + "</div>";
+  }
+  el.innerHTML = html;
+  wireBackLinks(el);
+  wireToolbar(el);
 }
 function groupBy(items, keyFn) {
   var groups = {};
@@ -269,59 +430,114 @@ function groupBy(items, keyFn) {
   return groups;
 }
 function renderDirectory(el) {
-  var order = ["Restaurant", "Bakery", "Grocery", "Temple"];
-  var labels = { Restaurant: "Restaurants & Takeout", Bakery: "Bakeries & Sweets",
-    Grocery: "Grocery & Markets", Temple: "Temples & Cultural Centres" };
+  if (state.dirCat === null) { renderDirectoryGrid(el); return; }
+  renderDirectoryList(el);
+}
+function renderDirectoryGrid(el) {
   var groups = groupBy(data.directory, function (d) { return (d.category || "").split("·")[0].trim(); });
-  var keys = Object.keys(groups).sort(function (a, b) {
-    var ia = order.indexOf(a), ib = order.indexOf(b);
-    return (ia === -1 ? 99 : ia) - (ib === -1 ? 99 : ib) || a.localeCompare(b);
-  });
   var html = '<h2 class="section">Durham Business Directory</h2>' +
-    '<p class="sub">' + data.directory.length + ' listings &middot; restaurants, groceries and temples.</p>';
-  keys.forEach(function (k) {
-    var items = groups[k];
-    html += '<div class="grouphead"><h3>' + esc(labels[k] || k) + "</h3><span>" + items.length + " listings</span></div>" +
-      '<div class="cards">' + items.map(function (d) {
-        var meta = [d.city, d.address].filter(Boolean).join(" · ");
-        var link = d.url ? '<a class="more" href="' + esc(d.url) + '" target="_blank" rel="noopener">Visit site &rarr;</a>' : "";
-        return '<div class="card"><h3>' + esc(d.name) + '</h3><p class="meta">' + esc(meta) + "</p>" + link + "</div>";
-      }).join("") + "</div>";
+    '<p class="sub">' + data.directory.length + ' listings &middot; restaurants, groceries and temples.</p>' +
+    '<div class="catgrid">' +
+    DIR_CATS.map(function (c) {
+      var n = (groups[c.key] || []).length;
+      return catCardHTML(c.img, c.name, c.tag, n + " listings",
+        c.color, "", 'data-dircat="' + c.key + '"');
+    }).join("") +
+    catCardHTML("cat_business.jpg", "Indian Business", "Shops, services and professionals across Durham",
+      "Version 2", "37474F", "locked", "") +
+    "</div>";
+  el.innerHTML = html;
+  el.querySelectorAll("[data-dircat]").forEach(function (card) {
+    card.addEventListener("click", function () {
+      state.dirCat = card.getAttribute("data-dircat");
+      render();
+    });
   });
-  el.innerHTML = html || '<div class="notice">Directory is loading…</div>';
+}
+function renderDirectoryList(el) {
+  var cat = null;
+  DIR_CATS.forEach(function (c) { if (c.key === state.dirCat) cat = c; });
+  var items = data.directory.filter(function (d) {
+    return (d.category || "").split("·")[0].trim() === state.dirCat;
+  });
+  var html = backLinkHTML("directory");
+  if (cat) html += bannerHTML(cat.img, cat.name, cat.tag);
+  html += '<h2 class="section">' + esc(cat ? cat.name : "Directory") + "</h2>" +
+    '<p class="sub">' + items.length + " listings.</p>" +
+    (items.length ? '<div class="cards">' + items.map(function (d) {
+      var meta = [d.city, d.address].filter(Boolean).join(" · ");
+      var link = d.url ? '<a class="more" href="' + esc(d.url) + '" target="_blank" rel="noopener">Visit site &rarr;</a>' : "";
+      return '<div class="card"><h3>' + esc(d.name) + '</h3><p class="meta">' + esc(meta) + "</p>" + link + "</div>";
+    }).join("") + "</div>" : '<div class="notice">No listings in this category yet.</div>');
+  el.innerHTML = html;
+  wireBackLinks(el);
 }
 function renderClubs(el) {
-  var order = ["Sports", "Fitness", "Seniors", "Job Fairs", "Education", "Durham Connects"];
+  if (state.clubCat === null) { renderClubsGrid(el); return; }
+  renderClubsList(el);
+}
+function renderClubsGrid(el) {
   var groups = groupBy(data.groups, function (g) { return g.category || "Other"; });
-  var keys = Object.keys(groups).sort(function (a, b) {
-    var ia = order.indexOf(a), ib = order.indexOf(b);
-    return (ia === -1 ? 99 : ia) - (ib === -1 ? 99 : ib) || a.localeCompare(b);
-  });
   var html = '<h2 class="section">Find your interests</h2>' +
-    '<p class="sub">' + data.groups.length + ' clubs &middot; verified real groups you can join.</p>';
-  keys.forEach(function (k) {
-    var items = groups[k];
-    html += '<div class="grouphead"><h3>' + esc(k) + "</h3><span>" + items.length + " clubs</span></div>" +
-      '<div class="cards">' + items.map(function (g) {
-        var tag = g.platform ? '<span class="tag">' + esc(g.platform) + "</span>" : "";
-        var link = g.url ? '<a class="more" href="' + esc(g.url) + '" target="_blank" rel="noopener">Join &rarr;</a>' : "";
-        return '<div class="card"><h3>' + esc(g.name) + "</h3>" + tag +
-          '<p class="meta">' + esc(g.detail || "") + "</p>" + link + "</div>";
-      }).join("") + "</div>";
+    '<p class="sub">' + data.groups.length + ' clubs &middot; verified real groups you can join.</p>' +
+    '<div class="catgrid">' +
+    GROUP_CATS.map(function (c) {
+      var n = (groups[c.id] || []).length;
+      return catCardHTML(c.img, c.name, "Tap to see the clubs", n + " clubs",
+        c.color, "", 'data-clubcat="' + c.id + '"');
+    }).join("") + "</div>";
+  el.innerHTML = html;
+  el.querySelectorAll("[data-clubcat]").forEach(function (card) {
+    card.addEventListener("click", function () {
+      state.clubCat = card.getAttribute("data-clubcat");
+      render();
+    });
   });
-  el.innerHTML = html || '<div class="notice">Clubs are loading…</div>';
+}
+function renderClubsList(el) {
+  var cat = null;
+  GROUP_CATS.forEach(function (c) { if (c.id === state.clubCat) cat = c; });
+  var items = data.groups.filter(function (g) { return (g.category || "") === state.clubCat; });
+  var html = backLinkHTML("clubs");
+  if (cat) html += bannerHTML(cat.img, cat.name, "Tap to see the clubs");
+  html += '<h2 class="section">' + esc(cat ? cat.name : "Clubs") + "</h2>" +
+    '<p class="sub">' + items.length + " clubs &middot; verified real groups you can join.</p>" +
+    (items.length ? '<div class="cards">' + items.map(function (g) {
+      var tag = g.platform ? '<span class="tag">' + esc(g.platform) + "</span>" : "";
+      var link = g.url ? '<a class="more" href="' + esc(g.url) + '" target="_blank" rel="noopener">Join &rarr;</a>' : "";
+      return '<div class="card"><h3>' + esc(g.name) + "</h3>" + tag +
+        '<p class="meta">' + esc(g.detail || "") + "</p>" + link + "</div>";
+    }).join("") + "</div>" : '<div class="notice">No clubs in this category yet.</div>');
+  el.innerHTML = html;
+  wireBackLinks(el);
 }
 function renderFestivals(el) {
   var items = data.festivals.slice().sort(function (a, b) {
     return new Date(a.date) - new Date(b.date);
   });
-  var html = '<h2 class="section">Festivals</h2>' +
-    '<p class="sub">' + items.length + ' festivals &middot; common festivals for everyone in Durham.</p><div class="cards">' +
-    items.map(function (f) {
-      var d = new Date(f.date + "T12:00:00");
-      return '<div class="card"><h3>' + esc(f.name) + '</h3><p class="meta">' +
-        esc(isNaN(d) ? f.date : fmtDate(d)) + "</p></div>";
-    }).join("") + "</div>";
+  var months = {};
+  var order = [];
+  items.forEach(function (f) {
+    var d = new Date(f.date + "T12:00:00");
+    if (isNaN(d)) return;
+    var key = d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2);
+    if (!months[key]) {
+      months[key] = { label: d.toLocaleDateString("en-CA", { month: "long", year: "numeric" }), items: [] };
+      order.push(key);
+    }
+    months[key].items.push(f);
+  });
+  var html = '<h2 class="section">Festival Calendar</h2>' +
+    '<p class="sub">' + items.length + ' festivals &middot; common festivals for everyone in Durham.</p>';
+  order.forEach(function (key) {
+    var m = months[key];
+    html += '<div class="grouphead"><h3>' + esc(m.label) + "</h3><span>" + m.items.length + " festivals</span></div>" +
+      '<div class="cards">' + m.items.map(function (f) {
+        var d = new Date(f.date + "T12:00:00");
+        return '<div class="card"><h3>' + esc(f.name) + '</h3><p class="meta">' +
+          esc(isNaN(d) ? f.date : fmtDate(d)) + "</p></div>";
+      }).join("") + "</div>";
+  });
   el.innerHTML = html;
 }
 var DROPOFFS = [
