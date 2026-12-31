@@ -384,6 +384,11 @@ function renderEvents(el) {
 function renderEventsGrid(el) {
   var counts = categoryCounts();
   var total = mergedAll().length;
+  // Tamil & Bollywood nights lead, like the community's favourites;
+  // everything else sits below "Browse by interest".
+  var FEATURED = ["bollywood", "karaoke", "disco", "concerts"];
+  var featured = EVENT_CATS.filter(function (c) { return FEATURED.indexOf(c.id) !== -1; });
+  var rest = EVENT_CATS.filter(function (c) { return FEATURED.indexOf(c.id) === -1; });
   var html = '<h2 class="section">Events</h2>' +
     '<p class="sub">Pick a category, or see everything in date order.</p>';
   if (!state.loaded) {
@@ -393,9 +398,15 @@ function renderEventsGrid(el) {
       '<br><button onclick="loadAll()">Try again</button></div>';
   }
   html += '<div class="catgrid">' +
+    featured.map(function (c) {
+      return catCardHTML(c.img, c.name, c.tag, (counts[c.id] || 0) + " events",
+        c.color, "", 'data-eventcat="' + c.id + '"');
+    }).join("") + "</div>";
+  html += '<h2 class="section">Browse by interest</h2>' +
+    '<div class="catgrid">' +
     catCardHTML(null, "All events", "Every upcoming event, in date order",
       total + " events", "C62828", "all", 'data-eventcat="all"') +
-    EVENT_CATS.map(function (c) {
+    rest.map(function (c) {
       return catCardHTML(c.img, c.name, c.tag, (counts[c.id] || 0) + " events",
         c.color, "", 'data-eventcat="' + c.id + '"');
     }).join("") + "</div>";
