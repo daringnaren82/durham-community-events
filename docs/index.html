@@ -385,7 +385,7 @@ function renderEventsGrid(el) {
   var counts = categoryCounts();
   // Tamil & Bollywood nights lead, like the community's favourites;
   // everything else sits below "Browse by interest".
-  var FEATURED = ["bollywood", "karaoke", "disco", "concerts"];
+  var FEATURED = ["concerts", "karaoke", "disco", "bollywood"];
   var featured = EVENT_CATS.filter(function (c) { return FEATURED.indexOf(c.id) !== -1; });
   var rest = EVENT_CATS.filter(function (c) { return FEATURED.indexOf(c.id) === -1; });
   var html = '<h2 class="section">Events</h2>' +
