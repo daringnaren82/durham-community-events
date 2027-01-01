@@ -1,0 +1,44 @@
+name: Snapshot events feed
+
+# Fetches the live feed once an hour and bakes it into docs/data/snapshot.json.
+# The site renders the snapshot instantly on first load, even when the
+# Render backend is asleep, then replaces it with live data when the
+# background fetch arrives. No pings, no always-on service needed.
+on:
+  schedule:
+    - cron: '0 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  snapshot:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch live feed
+        run: |
+          mkdir -p docs/data
+          python3 - <<'EOF'
+          import json, urllib.request, datetime
+          base = "https://durham-community-events.onrender.com"
+          out = {}
+          for name, path in [("live", "/api/events"), ("seed", "/api/seed-events"),
+                             ("directory", "/api/directory"), ("groups", "/api/groups"),
+                             ("festivals", "/api/festivals")]:
+              req = urllib.request.Request(base + path, headers={"User-Agent": "durham-pulse-snapshot"})
+              with urllib.request.urlopen(req, timeout=180) as r:
+                  out[name] = json.load(r)
+          out["fetched_at"] = datetime.datetime.now(datetime.timezone.utc).isoformat()
+          with open("docs/data/snapshot.json", "w") as f:
+              json.dump(out, f)
+          print("snapshot written, live events:", len(out["live"].get("events", [])))
+          EOF
+      - name: Commit snapshot
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add docs/data/snapshot.json
+          git diff --cached --quiet || git commit -m "Hourly snapshot of events feed"
+          git push
