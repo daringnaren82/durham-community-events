@@ -236,22 +236,52 @@ function fetchJSON(path, timeoutMs) {
     })
   ]);
 }
-function loadAll() {
-  state.error = "";
-  render();
+var retryTimer = null;
+var retryCount = 0;
+function manualRetry() {
+  retryCount = 0;
+  clearTimeout(retryTimer);
+  loadAll();
+}
+function loadAll(quiet) {
+  if (!quiet) { state.error = ""; render(); }
+  var failed = false;
   var jobs = [
-    fetchJSON("/api/events").then(function (d) { data.live = d.events || []; }).catch(function () { data.live = []; }),
-    fetchJSON("/api/seed-events").then(function (d) { data.seed = d.seed_events || []; }).catch(function () { data.seed = []; }),
-    fetchJSON("/api/directory").then(function (d) { data.directory = d.directory || []; }).catch(function () { data.directory = []; }),
-    fetchJSON("/api/groups").then(function (d) { data.groups = d.groups || []; }).catch(function () { data.groups = []; }),
-    fetchJSON("/api/festivals").then(function (d) { data.festivals = d.festivals || []; }).catch(function () { data.festivals = []; })
+    fetchJSON("/api/events").then(function (d) { data.live = d.events || []; }).catch(function () { data.live = []; failed = true; }),
+    fetchJSON("/api/seed-events").then(function (d) { data.seed = d.seed_events || []; }).catch(function () { data.seed = []; failed = true; }),
+    fetchJSON("/api/directory").then(function (d) { data.directory = d.directory || []; }).catch(function () { data.directory = []; failed = true; }),
+    fetchJSON("/api/groups").then(function (d) { data.groups = d.groups || []; }).catch(function () { data.groups = []; failed = true; }),
+    fetchJSON("/api/festivals").then(function (d) { data.festivals = d.festivals || []; }).catch(function () { data.festivals = []; failed = true; })
   ];
   Promise.all(jobs).then(function () {
     state.loaded = true;
-    render();
+    var gotAny = data.live.length || data.seed.length || data.directory.length || data.groups.length || data.festivals.length;
+    if (failed && !gotAny && retryCount < 8) {
+      retryCount++;
+      var delay = Math.min(10000 * retryCount, 30000);
+      state.error = "The events feed is still waking up — retrying automatically…";
+      render();
+      clearTimeout(retryTimer);
+      retryTimer = setTimeout(function () { loadAll(); }, delay);
+    } else {
+      retryCount = 0;
+      if (failed) state.error = "Some sections could not be refreshed — showing what loaded.";
+      else state.error = "";
+      render();
+    }
   }).catch(function () {
-    state.error = "The events feed could not be reached. It may be waking up — try again in a few seconds.";
-    render();
+    state.loaded = true;
+    if (retryCount < 8) {
+      retryCount++;
+      var delay = Math.min(10000 * retryCount, 30000);
+      state.error = "The events feed is still waking up — retrying automatically…";
+      render();
+      clearTimeout(retryTimer);
+      retryTimer = setTimeout(function () { loadAll(); }, delay);
+    } else {
+      state.error = "The events feed could not be reached. It may be waking up — try again in a few seconds.";
+      render();
+    }
   });
 }
 
@@ -394,7 +424,7 @@ function renderEventsGrid(el) {
     html += '<div class="notice">Starting the events feed — the first load can take about 30 seconds if it has been idle.</div>';
   } else if (state.error) {
     html += '<div class="notice">' + esc(state.error) +
-      '<br><button onclick="loadAll()">Try again</button></div>';
+      '<br><button onclick="manualRetry()">Try again</button></div>';
   }
   html += '<div class="catgrid">' +
     featured.map(function (c) {
@@ -427,7 +457,7 @@ function renderEventsList(el) {
     html += '<div class="notice">Starting the events feed — the first load can take about 30 seconds if it has been idle.</div>';
   } else if (state.error) {
     html += '<div class="notice">' + esc(state.error) +
-      '<br><button onclick="loadAll()">Try again</button></div>';
+      '<br><button onclick="manualRetry()">Try again</button></div>';
   }
   var events = isAll ? mergedEvents() : eventsInCategory(state.eventCat);
   var heading = isAll ? "All events" : (cat ? cat.name : "Events");
@@ -605,6 +635,11 @@ function render() {
 readHash();
 render();
 loadAll();
+// Keep the feed fresh while the page is open: re-fetch every 15 minutes,
+// but only when the tab is visible, and quietly (no loading flash).
+setInterval(function () {
+  if (document.visibilityState === "visible") loadAll(true);
+}, 15 * 60 * 1000);
 </script>
 </body>
 </html>
