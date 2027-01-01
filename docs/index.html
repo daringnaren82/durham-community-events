@@ -243,17 +243,37 @@ function manualRetry() {
   clearTimeout(retryTimer);
   loadAll();
 }
+var liveLoaded = false;
+// Baked-in snapshot: docs/data/snapshot.json is refreshed hourly by a
+// GitHub Action, so the first paint shows real data instantly even when
+// the backend is asleep. The live fetch below replaces it when it arrives.
+function loadSnapshot() {
+  return fetch("data/snapshot.json").then(function (r) {
+    if (!r.ok) throw new Error("HTTP " + r.status);
+    return r.json();
+  }).then(function (d) {
+    if (liveLoaded) return; // live data already arrived — don't clobber it
+    if (d.live) data.live = d.live.events || [];
+    if (d.seed) data.seed = d.seed.seed_events || [];
+    if (d.directory) data.directory = d.directory.directory || [];
+    if (d.groups) data.groups = d.groups.groups || [];
+    if (d.festivals) data.festivals = d.festivals.festivals || [];
+    state.loaded = true;
+    render();
+  }).catch(function () { /* no snapshot yet — live fetch covers it */ });
+}
 function loadAll(quiet) {
   if (!quiet) { state.error = ""; render(); }
   var failed = false;
   var jobs = [
-    fetchJSON("/api/events").then(function (d) { data.live = d.events || []; }).catch(function () { data.live = []; failed = true; }),
-    fetchJSON("/api/seed-events").then(function (d) { data.seed = d.seed_events || []; }).catch(function () { data.seed = []; failed = true; }),
-    fetchJSON("/api/directory").then(function (d) { data.directory = d.directory || []; }).catch(function () { data.directory = []; failed = true; }),
-    fetchJSON("/api/groups").then(function (d) { data.groups = d.groups || []; }).catch(function () { data.groups = []; failed = true; }),
-    fetchJSON("/api/festivals").then(function (d) { data.festivals = d.festivals || []; }).catch(function () { data.festivals = []; failed = true; })
+    fetchJSON("/api/events").then(function (d) { data.live = d.events || []; }).catch(function () { failed = true; }),
+    fetchJSON("/api/seed-events").then(function (d) { data.seed = d.seed_events || []; }).catch(function () { failed = true; }),
+    fetchJSON("/api/directory").then(function (d) { data.directory = d.directory || []; }).catch(function () { failed = true; }),
+    fetchJSON("/api/groups").then(function (d) { data.groups = d.groups || []; }).catch(function () { failed = true; }),
+    fetchJSON("/api/festivals").then(function (d) { data.festivals = d.festivals || []; }).catch(function () { failed = true; })
   ];
   Promise.all(jobs).then(function () {
+    liveLoaded = true;
     state.loaded = true;
     var gotAny = data.live.length || data.seed.length || data.directory.length || data.groups.length || data.festivals.length;
     if (failed && !gotAny && retryCount < 8) {
@@ -634,7 +654,8 @@ function render() {
 }
 readHash();
 render();
-loadAll();
+loadSnapshot();
+loadAll(true);
 // Keep the feed fresh while the page is open: re-fetch every 15 minutes,
 // but only when the tab is visible, and quietly (no loading flash).
 setInterval(function () {
